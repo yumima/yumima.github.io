@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Begin Jekyll SEO tag v2.8.0 -->
+<title>finterm | Financial terminal</title>
+<meta name="generator" content="Jekyll v3.10.0" />
+<meta property="og:title" content="finterm" />
+<meta property="og:locale" content="en" />
+<meta name="description" content="A financial terminal for markets, stocks and the economy, with quant experiments, strategy building and backtesting. Connects to local or external AI engines for chat, agents and MCP tools. Free to use, 100% local, no signup. Built on open data (Yahoo Finance, SEC EDGAR, FRED). Linux, Windows and macOS." />
+<meta property="og:description" content="A financial terminal for markets, stocks and the economy, with quant experiments, strategy building and backtesting. Connects to local or external AI engines for chat, agents and MCP tools. Free to use, 100% local, no signup. Built on open data (Yahoo Finance, SEC EDGAR, FRED). Linux, Windows and macOS." />
+<link rel="canonical" href="https://yumima.github.io/finterm/" />
+<meta property="og:url" content="https://yumima.github.io/finterm/" />
+<meta property="og:site_name" content="finterm" />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary" />
+<meta property="twitter:title" content="finterm" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebSite","description":"A financial terminal for markets, stocks and the economy, with quant experiments, strategy building and backtesting. Connects to local or external AI engines for chat, agents and MCP tools. Free to use, 100% local, no signup. Built on open data (Yahoo Finance, SEC EDGAR, FRED). Linux, Windows and macOS.","headline":"finterm","name":"finterm","url":"https://yumima.github.io/finterm/"}</script>
+<!-- End Jekyll SEO tag -->
+
+  <link type="application/atom+xml" rel="alternate" href="https://yumima.github.io/finterm/feed.xml" title="finterm" />
+  
+  <link rel="stylesheet" href="/finterm/assets/style.css?v=1796126036">
+</head>
+<body>
+  <nav class="projects" aria-label="Projects"><a href="/">yumima</a><span aria-current="page">finterm</span><a href="/hearth/">hearth</a></nav>
+  <header class="top">
+    
+    <span class="brand">finterm</span>
+    <nav>
+      <a href="/finterm/brief/">Weekly brief</a>
+      <a href="/finterm/insider-cluster-buys/">Insider buys</a>
+      <a href="https://github.com/yumima/finterm">GitHub</a>
+      <a class="cta" href="https://yumima.github.io/finterm/download/">Download</a>
+    </nav>
+  </header>
+
+  <main>
+    
+    <section class="hero">
+  <h1>Financial terminal</h1>
+  <p class="lede">
+    Markets, stocks and the economy, with quant experiments, strategy building and backtesting. Connects to
+    local or external AI engines for chat, agents and MCP tools. Free to use, 100% local, no signup. Built on
+    open data (Yahoo Finance, SEC EDGAR, FRED). Linux, Windows and macOS.
+  </p>
+  <p>
+    <a class="button" href="https://yumima.github.io/finterm/download/">Download</a>
+    <a class="button ghost" href="/finterm/brief/">Weekly brief</a>
+  </p>
+  
+<p class="counter">
+  Version 4.2.5 · <time datetime="2026-12-01T08:34:42Z">1 December 2026</time> · Clones + Downloads: <span id="count" data-counts="{&quot;kept&quot;:{&quot;linux&quot;:19,&quot;windows&quot;:35,&quot;macos&quot;:13},&quot;kept_tags&quot;:[&quot;v4.2.0@45774858410.1&quot;,&quot;v4.2.0&quot;,&quot;v4.2.1@45906014473.1&quot;,&quot;v4.2.1&quot;,&quot;v4.2.2&quot;,&quot;v4.2.3&quot;,&quot;v4.2.4&quot;],&quot;total&quot;:{&quot;linux&quot;:23,&quot;windows&quot;:38,&quot;macos&quot;:14},&quot;clones&quot;:1214,&quot;sum&quot;:1289}">1289</span>
+</p>
+<script>
+(function () {
+  var el = document.getElementById("count"), counts = JSON.parse(el.dataset.counts);
+  if (!counts) return;
+  // How each system's download name ends (Linux: -setup.run until 4.2.4).
+  var ext = { linux: ["-setup.run", "-linux-x64.AppImage"], windows: ["-setup.exe"], macos: ["-setup.dmg"] }, known = counts.total;
+  var day = 864e5, knownKey = "finterm-downloads-known", clickKey = "finterm-downloads-clicked";
+
+  // (Without browser storage, what this page stored is kept in it.)
+  var page = {};
+  function load(key) { try { return JSON.parse(localStorage.getItem(key)); } catch (e) { return page[key]; } }
+  function store(key, v) { page[key] = v; try { localStorage.setItem(key, JSON.stringify(v)); } catch (e) {} }
+  // Read again each time: another tab may have added one.
+  function clicks() {
+    var all = load(clickKey);
+    return Array.isArray(all) ? all.filter(function (c) { return c && Date.now() - c.at < day && typeof c.known === "number"; }) : [];
+  }
+
+  // GitHub's count lags a download. A click here counts until GitHub's has risen
+  // by it, for a day at most.
+  function shown(os) {
+    var mine = clicks().filter(function (c) { return c.os === os; });
+    return Math.max(known[os], mine.reduce(function (n, c) { return Math.max(n, c.known) + 1; }, 0));
+  }
+  function render() {
+    var sum = counts.clones;
+    Object.keys(ext).forEach(function (os) {
+      var n = shown(os), tile = document.getElementById("count-" + os);
+      sum += n;
+      if (tile) tile.textContent = n.toLocaleString("en") + (n === 1 ? " download" : " downloads");
+    });
+    el.textContent = sum.toLocaleString("en");
+  }
+  function raise(n) {
+    var rose = false;
+    Object.keys(ext).forEach(function (os) { if (typeof n[os] === "number" && n[os] > known[os]) { known[os] = n[os]; rose = true; } });
+    return rose;
+  }
+  function refresh() {
+    fetch("https://api.github.com/repos/yumima/finterm/releases?per_page=100")
+      .then(function (x) { if (!x.ok) throw x.status; return x.json(); })
+      .then(function (releases) {
+        var n = Object.assign({}, counts.kept);
+        releases.forEach(function (rel) {
+          if (counts.kept_tags.indexOf(rel.tag_name) >= 0) return;
+          rel.assets.forEach(function (a) {
+            Object.keys(ext).forEach(function (os) {
+              if (ext[os].some(function (end) { return a.name.endsWith(end); })) n[os] += a.download_count;
+            });
+          });
+        });
+        if (raise(n)) { store(knownKey, { at: Date.now(), n: known }); render(); }
+      }).catch(function () {});
+  }
+
+  function recall() {
+    var last = load(knownKey);
+    if (last && last.n && Date.now() - last.at < day) raise(last.n);
+    render();
+  }
+  recall();
+  refresh();
+  document.addEventListener("visibilitychange", function () { if (!document.hidden) { recall(); refresh(); } });
+  addEventListener("storage", recall);
+  Object.keys(ext).forEach(function (os) {
+    var tile = document.getElementById("count-" + os), link = tile && tile.parentNode.querySelector("a");
+    if (link) link.addEventListener("click", function () {
+      store(clickKey, clicks().concat({ os: os, at: Date.now(), known: known[os] }));
+      render();
+    });
+  });
+})();
+</script>
+
+</section>
+
+<section class="shots">
+
+  <figure><img src="/finterm/assets/screens/dashboard.png" alt="finterm's dashboard screen" loading="lazy" /><figcaption>Dashboard</figcaption></figure>
+
+  <figure><img src="/finterm/assets/screens/equity-research.png" alt="finterm's equity research screen" loading="lazy" /><figcaption>Equity research</figcaption></figure>
+
+  <figure><img src="/finterm/assets/screens/ipo-watch.png" alt="finterm's ipo watch screen" loading="lazy" /><figcaption>Ipo watch</figcaption></figure>
+
+  <figure><img src="/finterm/assets/screens/ownership.png" alt="finterm's ownership screen" loading="lazy" /><figcaption>Ownership</figcaption></figure>
+
+</section>
+
+<h2 id="features">Features</h2>
+
+<ul>
+  <li><strong>Equity research</strong> — charts, technical rating with its components, fundamentals, earnings history with call audio, pre-market, after-hours and overnight moves.</li>
+  <li><strong>Company report</strong> — quarterly report from filings, estimates, prices and news: segments, valuation against its own history, risks. PDF and HTML export.</li>
+  <li><strong>Markets</strong> — configurable widget pages: Treasury curve, credit, volatility, valuation, cross-asset correlation.</li>
+  <li><strong>Futures</strong> — forward curves for 55 contracts, calendar spreads, roll yield, CFTC positioning, paper trading with stops and targets.</li>
+  <li><strong>Ownership</strong> — Form 4 insider trades with cluster detection; 13F changes adjusted for splits and CUSIP changes; 13D/13G stakes.</li>
+  <li><strong>Private market</strong> — secondary-market prices, funding rounds, and the IPO calendar by SEC filing stage.</li>
+  <li><strong>Portfolio</strong> — multiple accounts, performance, broker CSV/JSON import and export. Stored locally.</li>
+  <li><strong>Quant experiments</strong> — Quant Lab: factor discovery and evaluation, machine-learning models, forecasting, portfolio optimization.</li>
+  <li><strong>Strategy building</strong> — entry and exit conditions, stops and targets; backtests, parameter optimization, walk-forward tests.</li>
+  <li><strong>Screeners, news, maps.</strong></li>
+  <li><strong>AI</strong> — chat, voice, agents, skills and MCP tools on local engines (Ollama, vLLM, llama.cpp, LM Studio) or external providers.</li>
+  <li><strong>Data</strong> — public sources by default; optional Tiingo, Polygon, Alpaca, Finnhub or FMP keys.</li>
+</ul>
+
+  </main>
+
+  
+  
+
+  <footer class="bottom">
+    <p>
+      finterm · AGPL-3.0 · <a href="https://github.com/yumima/finterm">source</a> ·
+      <a href="/finterm/feed.xml">RSS</a> ·
+      <a href="/finterm/track-record/">Track record</a>
+    </p>
+    <p class="fine">
+      General, impersonal information from public data and fixed rules; not advice fitted to anyone's circumstances
+      or a recommendation of any security. Past patterns do not predict future returns. Filings can be late, amended or wrong; verify
+      against the originals. Built with substantial AI assistance.
+    </p>
+  </footer>
+</body>
+</html>

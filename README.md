@@ -1,3 +1,3 @@
-The landing page at https://yumima.github.io/ : tabs to
-[finterm](https://github.com/yumima/finterm) and [hearth](https://github.com/yumima/hearth),
-whose sites are built from their own repositories.
+The pages served at https://yumima.github.io/ — built output, written by a
+deploy from a private source repository. Edits here are overwritten.
+hearth's pages (/hearth/) are served from the hearth repository.

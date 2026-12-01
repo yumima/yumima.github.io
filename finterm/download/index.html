@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Begin Jekyll SEO tag v2.8.0 -->
+<title>Download | finterm</title>
+<meta name="generator" content="Jekyll v3.10.0" />
+<meta property="og:title" content="Download" />
+<meta property="og:locale" content="en" />
+<meta name="description" content="finterm installers for Linux (x86-64), Windows 10/11 (x64) and macOS 13+ (Apple Silicon or Intel)." />
+<meta property="og:description" content="finterm installers for Linux (x86-64), Windows 10/11 (x64) and macOS 13+ (Apple Silicon or Intel)." />
+<link rel="canonical" href="https://yumima.github.io/finterm/download/" />
+<meta property="og:url" content="https://yumima.github.io/finterm/download/" />
+<meta property="og:site_name" content="finterm" />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary" />
+<meta property="twitter:title" content="Download" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","description":"finterm installers for Linux (x86-64), Windows 10/11 (x64) and macOS 13+ (Apple Silicon or Intel).","headline":"Download","url":"https://yumima.github.io/finterm/download/"}</script>
+<!-- End Jekyll SEO tag -->
+
+  <link type="application/atom+xml" rel="alternate" href="https://yumima.github.io/finterm/feed.xml" title="finterm" />
+  
+  <link rel="stylesheet" href="/finterm/assets/style.css?v=1796126036">
+</head>
+<body>
+  <nav class="projects" aria-label="Projects"><a href="/">yumima</a><a href="/finterm/" aria-current="page">finterm</a><a href="/hearth/">hearth</a></nav>
+  <header class="top">
+    
+    <a class="brand" href="/finterm/">finterm</a>
+    <nav>
+      <a href="/finterm/brief/">Weekly brief</a>
+      <a href="/finterm/insider-cluster-buys/">Insider buys</a>
+      <a href="https://github.com/yumima/finterm">GitHub</a>
+      <span class="cta" aria-current="page">Download</span>
+    </nav>
+  </header>
+
+  <main>
+    <h1>Download</h1>
+    
+<div class="tiles">
+  <div><a class="button" href="https://github.com/yumima/finterm/releases/download/v4.2.5/finterm-4.2.5-linux-x64.AppImage">Linux · AppImage</a><span class="tile-count" id="count-linux"></span></div>
+  <div><a class="button" href="https://github.com/yumima/finterm/releases/download/v4.2.5/finterm-4.2.5-windows-x64-setup.exe">Windows · installer</a><span class="tile-count" id="count-windows"></span></div>
+  <div><a class="button" href="https://github.com/yumima/finterm/releases/download/v4.2.5/finterm-4.2.5-macos-universal-setup.dmg">macOS · disk image</a><span class="tile-count" id="count-macos"></span></div>
+</div>
+
+<p class="counter">
+  Clones + Downloads: <span id="count" data-counts="{&quot;kept&quot;:{&quot;linux&quot;:19,&quot;windows&quot;:35,&quot;macos&quot;:13},&quot;kept_tags&quot;:[&quot;v4.2.0@45774858410.1&quot;,&quot;v4.2.0&quot;,&quot;v4.2.1@45906014473.1&quot;,&quot;v4.2.1&quot;,&quot;v4.2.2&quot;,&quot;v4.2.3&quot;,&quot;v4.2.4&quot;],&quot;total&quot;:{&quot;linux&quot;:23,&quot;windows&quot;:38,&quot;macos&quot;:14},&quot;clones&quot;:1214,&quot;sum&quot;:1289}">1289</span>
+</p>
+<script>
+(function () {
+  var el = document.getElementById("count"), counts = JSON.parse(el.dataset.counts);
+  if (!counts) return;
+  // How each system's download name ends (Linux: -setup.run until 4.2.4).
+  var ext = { linux: ["-setup.run", "-linux-x64.AppImage"], windows: ["-setup.exe"], macos: ["-setup.dmg"] }, known = counts.total;
+  var day = 864e5, knownKey = "finterm-downloads-known", clickKey = "finterm-downloads-clicked";
+
+  // (Without browser storage, what this page stored is kept in it.)
+  var page = {};
+  function load(key) { try { return JSON.parse(localStorage.getItem(key)); } catch (e) { return page[key]; } }
+  function store(key, v) { page[key] = v; try { localStorage.setItem(key, JSON.stringify(v)); } catch (e) {} }
+  // Read again each time: another tab may have added one.
+  function clicks() {
+    var all = load(clickKey);
+    return Array.isArray(all) ? all.filter(function (c) { return c && Date.now() - c.at < day && typeof c.known === "number"; }) : [];
+  }
+
+  // GitHub's count lags a download. A click here counts until GitHub's has risen
+  // by it, for a day at most.
+  function shown(os) {
+    var mine = clicks().filter(function (c) { return c.os === os; });
+    return Math.max(known[os], mine.reduce(function (n, c) { return Math.max(n, c.known) + 1; }, 0));
+  }
+  function render() {
+    var sum = counts.clones;
+    Object.keys(ext).forEach(function (os) {
+      var n = shown(os), tile = document.getElementById("count-" + os);
+      sum += n;
+      if (tile) tile.textContent = n.toLocaleString("en") + (n === 1 ? " download" : " downloads");
+    });
+    el.textContent = sum.toLocaleString("en");
+  }
+  function raise(n) {
+    var rose = false;
+    Object.keys(ext).forEach(function (os) { if (typeof n[os] === "number" && n[os] > known[os]) { known[os] = n[os]; rose = true; } });
+    return rose;
+  }
+  function refresh() {
+    fetch("https://api.github.com/repos/yumima/finterm/releases?per_page=100")
+      .then(function (x) { if (!x.ok) throw x.status; return x.json(); })
+      .then(function (releases) {
+        var n = Object.assign({}, counts.kept);
+        releases.forEach(function (rel) {
+          if (counts.kept_tags.indexOf(rel.tag_name) >= 0) return;
+          rel.assets.forEach(function (a) {
+            Object.keys(ext).forEach(function (os) {
+              if (ext[os].some(function (end) { return a.name.endsWith(end); })) n[os] += a.download_count;
+            });
+          });
+        });
+        if (raise(n)) { store(knownKey, { at: Date.now(), n: known }); render(); }
+      }).catch(function () {});
+  }
+
+  function recall() {
+    var last = load(knownKey);
+    if (last && last.n && Date.now() - last.at < day) raise(last.n);
+    render();
+  }
+  recall();
+  refresh();
+  document.addEventListener("visibilitychange", function () { if (!document.hidden) { recall(); refresh(); } });
+  addEventListener("storage", recall);
+  Object.keys(ext).forEach(function (os) {
+    var tile = document.getElementById("count-" + os), link = tile && tile.parentNode.querySelector("a");
+    if (link) link.addEventListener("click", function () {
+      store(clickKey, clicks().concat({ os: os, at: Date.now(), known: known[os] }));
+      render();
+    });
+  });
+})();
+</script>
+
+<p>Version 4.2.5 · released <time datetime="2026-12-01T08:34:42Z">1 December 2026</time> · <a href="https://github.com/yumima/finterm/releases/tag/v4.2.5">release notes</a> | <a href="https://github.com/yumima/finterm#install">install guide</a> | <a href="https://github.com/yumima/finterm/releases">all releases</a></p>
+
+<h2 id="install">Install</h2>
+
+<h3 id="linux-x86-64">Linux (x86-64)</h3>
+
+<p class="opt"><b>Option 1</b> Install script</p>
+
+<div class="cmd"><code tabindex="0" data-prompt="$">curl -fsSL https://yumima.github.io/finterm/install.sh | sh</code><button type="button" class="cmd-copy" hidden="" aria-label="Copy the command" title="Copy"><svg class="i-copy" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M0 6.75C0 5.784.784 5 1.75 5h1.5a.75.75 0 0 1 0 1.5h-1.5a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-1.5a.75.75 0 0 1 1.5 0v1.5A1.75 1.75 0 0 1 9.25 16h-7.5A1.75 1.75 0 0 1 0 14.25Z" /><path fill="currentColor" d="M5 1.75C5 .784 5.784 0 6.75 0h7.5C15.216 0 16 .784 16 1.75v7.5A1.75 1.75 0 0 1 14.25 11h-7.5A1.75 1.75 0 0 1 5 9.25Zm1.75-.25a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-7.5a.25.25 0 0 0-.25-.25Z" /></svg><svg class="i-done" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M13.78 4.22a.75.75 0 0 1 0 1.06l-7.25 7.25a.75.75 0 0 1-1.06 0L2.22 9.28a.751.751 0 0 1 1.06-1.06L6 10.94l6.72-6.72a.75.75 0 0 1 1.06 0Z" /></svg><span class="cmd-said" aria-live="polite"></span></button></div>
+
+<ul>
+  <li>Installs to <code class="language-plaintext highlighter-rouge">~/Applications</code>. No <code class="language-plaintext highlighter-rouge">sudo</code>.</li>
+  <li>Re-run to update.</li>
+</ul>
+
+<p class="opt"><b>Option 2</b> AppImage from the <b>Linux</b> button above</p>
+
+<div class="cmd"><code tabindex="0" data-prompt="$">chmod +x finterm-*.AppImage &amp;&amp; ./finterm-*.AppImage</code><button type="button" class="cmd-copy" hidden="" aria-label="Copy the command" title="Copy"><svg class="i-copy" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M0 6.75C0 5.784.784 5 1.75 5h1.5a.75.75 0 0 1 0 1.5h-1.5a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-1.5a.75.75 0 0 1 1.5 0v1.5A1.75 1.75 0 0 1 9.25 16h-7.5A1.75 1.75 0 0 1 0 14.25Z" /><path fill="currentColor" d="M5 1.75C5 .784 5.784 0 6.75 0h7.5C15.216 0 16 .784 16 1.75v7.5A1.75 1.75 0 0 1 14.25 11h-7.5A1.75 1.75 0 0 1 5 9.25Zm1.75-.25a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-7.5a.25.25 0 0 0-.25-.25Z" /></svg><svg class="i-done" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M13.78 4.22a.75.75 0 0 1 0 1.06l-7.25 7.25a.75.75 0 0 1-1.06 0L2.22 9.28a.751.751 0 0 1 1.06-1.06L6 10.94l6.72-6.72a.75.75 0 0 1 1.06 0Z" /></svg><span class="cmd-said" aria-live="polite"></span></button></div>
+
+<ul>
+  <li>Then click <strong>Install</strong>.</li>
+</ul>
+
+<h3 id="windows-1011-x64">Windows 10/11 (x64)</h3>
+
+<ol>
+  <li>Run <code class="language-plaintext highlighter-rouge">finterm-4.2.5-windows-x64-setup.exe</code>.</li>
+  <li>SmartScreen: <strong>More info → Run anyway</strong>.</li>
+  <li><strong>Next</strong>, then <strong>Finish</strong>.</li>
+</ol>
+
+<h3 id="macos-13-apple-silicon-or-intel">macOS 13+ (Apple Silicon or Intel)</h3>
+
+<ol>
+  <li>Open the <code class="language-plaintext highlighter-rouge">.dmg</code>; start <strong>finterm</strong> from it.</li>
+  <li>First start is blocked: <strong>Done</strong>, then System Settings → Privacy &amp; Security → <strong>Open Anyway</strong>.</li>
+  <li>Click <strong>Install</strong>.</li>
+</ol>
+
+<h2 id="import-a-portfolio">Import a portfolio</h2>
+
+<ol>
+  <li>Download <a href="/finterm/assets/sample-portfolio.json" download="">sample-portfolio.json</a>.</li>
+  <li>Replace its transactions with your own.</li>
+  <li>In finterm: <strong>Portfolio</strong> › <strong>IMPORT</strong>, then choose the file.</li>
+</ol>
+
+<table>
+  <thead>
+    <tr>
+      <th>Field</th>
+      <th>Value</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">date</code></td>
+      <td><code class="language-plaintext highlighter-rouge">YYYY-MM-DD</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">symbol</code></td>
+      <td>Ticker, e.g. <code class="language-plaintext highlighter-rouge">AAPL</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">type</code></td>
+      <td><code class="language-plaintext highlighter-rouge">BUY</code>, <code class="language-plaintext highlighter-rouge">SELL</code>, <code class="language-plaintext highlighter-rouge">DIVIDEND</code> or <code class="language-plaintext highlighter-rouge">SPLIT</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">quantity</code></td>
+      <td>Shares. For <code class="language-plaintext highlighter-rouge">SPLIT</code>: new shares per old share.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">price</code></td>
+      <td>Price per share. For <code class="language-plaintext highlighter-rouge">DIVIDEND</code>: cash per share.</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2 id="troubleshooting">Troubleshooting</h2>
+
+<p>No data? Close finterm and run the self-test. It writes <code class="language-plaintext highlighter-rouge">"ok": true</code>, or the step that failed, to the file named in the command.</p>
+
+<p><strong>Linux</strong></p>
+
+<div class="cmd"><code tabindex="0" data-prompt="$">~/Applications/finterm.AppImage --selftest /tmp/finterm-selftest.json</code><button type="button" class="cmd-copy" hidden="" aria-label="Copy the command" title="Copy"><svg class="i-copy" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M0 6.75C0 5.784.784 5 1.75 5h1.5a.75.75 0 0 1 0 1.5h-1.5a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-1.5a.75.75 0 0 1 1.5 0v1.5A1.75 1.75 0 0 1 9.25 16h-7.5A1.75 1.75 0 0 1 0 14.25Z" /><path fill="currentColor" d="M5 1.75C5 .784 5.784 0 6.75 0h7.5C15.216 0 16 .784 16 1.75v7.5A1.75 1.75 0 0 1 14.25 11h-7.5A1.75 1.75 0 0 1 5 9.25Zm1.75-.25a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-7.5a.25.25 0 0 0-.25-.25Z" /></svg><svg class="i-done" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M13.78 4.22a.75.75 0 0 1 0 1.06l-7.25 7.25a.75.75 0 0 1-1.06 0L2.22 9.28a.751.751 0 0 1 1.06-1.06L6 10.94l6.72-6.72a.75.75 0 0 1 1.06 0Z" /></svg><span class="cmd-said" aria-live="polite"></span></button></div>
+
+<p><strong>Windows</strong></p>
+
+<div class="cmd"><code tabindex="0" data-prompt="&gt;">&quot;%LOCALAPPDATA%\Programs\finterm\finterm.exe&quot; --selftest &quot;%TEMP%\finterm-selftest.json&quot;</code><button type="button" class="cmd-copy" hidden="" aria-label="Copy the command" title="Copy"><svg class="i-copy" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M0 6.75C0 5.784.784 5 1.75 5h1.5a.75.75 0 0 1 0 1.5h-1.5a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-1.5a.75.75 0 0 1 1.5 0v1.5A1.75 1.75 0 0 1 9.25 16h-7.5A1.75 1.75 0 0 1 0 14.25Z" /><path fill="currentColor" d="M5 1.75C5 .784 5.784 0 6.75 0h7.5C15.216 0 16 .784 16 1.75v7.5A1.75 1.75 0 0 1 14.25 11h-7.5A1.75 1.75 0 0 1 5 9.25Zm1.75-.25a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-7.5a.25.25 0 0 0-.25-.25Z" /></svg><svg class="i-done" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M13.78 4.22a.75.75 0 0 1 0 1.06l-7.25 7.25a.75.75 0 0 1-1.06 0L2.22 9.28a.751.751 0 0 1 1.06-1.06L6 10.94l6.72-6.72a.75.75 0 0 1 1.06 0Z" /></svg><span class="cmd-said" aria-live="polite"></span></button></div>
+
+<p><strong>macOS</strong></p>
+
+<div class="cmd"><code tabindex="0" data-prompt="$">/Applications/finterm.app/Contents/MacOS/finterm --selftest /tmp/finterm-selftest.json</code><button type="button" class="cmd-copy" hidden="" aria-label="Copy the command" title="Copy"><svg class="i-copy" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M0 6.75C0 5.784.784 5 1.75 5h1.5a.75.75 0 0 1 0 1.5h-1.5a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-1.5a.75.75 0 0 1 1.5 0v1.5A1.75 1.75 0 0 1 9.25 16h-7.5A1.75 1.75 0 0 1 0 14.25Z" /><path fill="currentColor" d="M5 1.75C5 .784 5.784 0 6.75 0h7.5C15.216 0 16 .784 16 1.75v7.5A1.75 1.75 0 0 1 14.25 11h-7.5A1.75 1.75 0 0 1 5 9.25Zm1.75-.25a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-7.5a.25.25 0 0 0-.25-.25Z" /></svg><svg class="i-done" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M13.78 4.22a.75.75 0 0 1 0 1.06l-7.25 7.25a.75.75 0 0 1-1.06 0L2.22 9.28a.751.751 0 0 1 1.06-1.06L6 10.94l6.72-6.72a.75.75 0 0 1 1.06 0Z" /></svg><span class="cmd-said" aria-live="polite"></span></button></div>
+
+<h2 id="update-and-uninstall">Update and uninstall</h2>
+
+<ul>
+  <li><strong>Update</strong> — automatic. Turn it off in About. Check now: Help › <strong>Check for Updates</strong>.</li>
+  <li><strong>Uninstall</strong> — Windows: Settings › Apps. macOS, Linux: About › <strong>Uninstall finterm…</strong></li>
+  <li><strong>Move to another computer</strong> — Settings › Storage &amp; Data › <strong>Export…</strong>, then <strong>Import…</strong> on the other computer.</li>
+</ul>
+
+<script src="/finterm/assets/copy.js?v=1796126036" defer=""></script>
+
+
+  </main>
+
+  
+  
+
+  <footer class="bottom">
+    <p>
+      finterm · AGPL-3.0 · <a href="https://github.com/yumima/finterm">source</a> ·
+      <a href="/finterm/feed.xml">RSS</a> ·
+      <a href="/finterm/track-record/">Track record</a>
+    </p>
+    <p class="fine">
+      General, impersonal information from public data and fixed rules; not advice fitted to anyone's circumstances
+      or a recommendation of any security. Past patterns do not predict future returns. Filings can be late, amended or wrong; verify
+      against the originals. Built with substantial AI assistance.
+    </p>
+  </footer>
+</body>
+</html>
