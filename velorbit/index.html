@@ -42,6 +42,7 @@
       <a class="button" href="https://github.com/yumima/velorbit/releases/latest">Download</a>
     </p>
     <p class="fine" id="release">All downloads, and what changed, are on the <a href="https://github.com/yumima/velorbit/releases">release page</a>.</p>
+    <p class="fine">Clones + Downloads: <span id="count" data-clones="89" data-unique="34" data-built="14">103</span> (unique: <span id="count-unique">48</span>)</p>
   </section>
 
   <section class="shots" aria-label="Screens">
@@ -128,6 +129,27 @@
   }));
   const note = document.getElementById("release");
   note.firstChild.textContent = "Version " + release.tag_name.replace(/^v/, "") + ". All downloads, and what changed, are on the ";
+})();
+</script>
+<script>
+// Clones (kept from GitHub's owner-only traffic, as of the deploy) plus the app's downloads over
+// every release, which GitHub gives anyone: read again here, so the figure is current. It never
+// shows less than the deploy wrote.
+(async () => {
+  const el = document.getElementById("count");
+  const clones = +el.dataset.clones, unique = +el.dataset.unique;
+  let downloads = +el.dataset.built;
+  try {
+    const answer = await fetch("https://api.github.com/repos/yumima/velorbit/releases?per_page=100");
+    if (!answer.ok) return;
+    let now = 0;
+    for (const release of await answer.json()) {
+      for (const a of release.assets) if (a.name.startsWith("Velorbit-")) now += a.download_count;
+    }
+    downloads = Math.max(downloads, now);
+  } catch { return; }
+  el.textContent = (clones + downloads).toLocaleString("en");
+  document.getElementById("count-unique").textContent = (unique + downloads).toLocaleString("en");
 })();
 </script>
 <script src="assets/zoom.js" defer></script>
