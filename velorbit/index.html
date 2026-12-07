@@ -94,7 +94,8 @@
 </footer>
 
 <script>
-// The buttons for this computer's download, from the latest release; the release page otherwise.
+// The download buttons, from the latest release, all alike; this computer's first. The release
+// page otherwise.
 (async () => {
   const kinds = [
     { os: "windows", label: "Windows", suffix: "-windows-x86_64.msi" },
@@ -118,7 +119,7 @@
   const buttons = document.getElementById("downloads");
   buttons.replaceChildren(...found.map((k) => {
     const a = document.createElement("a");
-    a.className = k.os === here || !here ? "button" : "button ghost";
+    a.className = "button";
     a.href = k.asset.browser_download_url;
     a.textContent = "Download for " + k.label + " ";
     const size = document.createElement("small");
