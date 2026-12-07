@@ -47,3 +47,4 @@ dialog.zoom .zoom-bar{position:absolute;left:0;right:0;bottom:0;height:44px;disp
 dialog.zoom button{background:rgba(255,255,255,.12);color:inherit;border:1px solid rgba(255,255,255,.25);border-radius:6px;font:inherit;padding:4px 12px;cursor:pointer}
 dialog.zoom button:hover{background:rgba(255,255,255,.22)}
 dialog.zoom .zoom-close{position:absolute;top:10px;right:12px;font-size:20px;line-height:1;padding:6px 10px}
+.nowrap{white-space:nowrap}

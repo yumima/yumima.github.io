@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Velorbit: ride real routes on your smart trainer</title>
-<meta name="description" content="Free, open-source indoor cycling app. Ride your Ride with GPS routes in a 3D world on your smart trainer, with rides uploaded to Strava. Windows, macOS and Linux. No subscription, no account.">
+<title>Velorbit: indoor cycling for Bluetooth smart trainers</title>
+<meta name="description" content="Indoor cycling application for Bluetooth LE smart trainers. Ride with GPS, GPX, TCX and FIT routes as 3D scenes; FTMS and FE-C trainer control; FIT recording. Windows, macOS, Linux. GPL-3.0.">
 <meta property="og:title" content="Velorbit">
-<meta property="og:description" content="Ride real routes on your smart trainer. Free, open source, no subscription.">
+<meta property="og:description" content="Indoor cycling application for Bluetooth LE smart trainers. Windows, macOS, Linux. GPL-3.0.">
 <meta property="og:image" content="https://yumima.github.io/velorbit/assets/screens/alpenbrevet-furka-group-climb.jpg">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
@@ -28,58 +28,60 @@
 
 <main>
   <section id="download">
-    <h1>Ride real routes on your smart trainer</h1>
+    <h1>Indoor cycling for Bluetooth smart trainers</h1>
     <p class="lede">
-      Velorbit is a free indoor cycling app. Paste the link of a public Ride with GPS route, no account
-      needed, and ride it through a 3D world built from real terrain and maps: the trainer climbs with
-      the road, and once you connect Strava your rides go there by themselves. Windows, macOS and Linux.
+      Converts a route (Ride with GPS link, GPX, TCX or FIT) into a 3D scene from OpenStreetMap and
+      terrain data, sends the route gradient to the trainer and records the ride as FIT. Runs
+      locally; no account or server. Windows, macOS, Linux. GPL-3.0.
     </p>
-    <ul>
-      <li><b>No subscription, no account.</b> Velorbit runs on your computer; sign-ins to Ride with GPS or Strava are yours and stay there.</li>
-      <li><b>Your trainer, your gears.</b> FTMS trainers such as the Wahoo KICKR CORE 2 and the Elite Suito-T, virtual gears on a Zwift Cog, the Zwift Ride's shifters. Heart-rate straps, power meters and cadence sensors, found and listed as Devices opens.</li>
-    </ul>
     <p id="downloads">
       <a class="button" href="https://github.com/yumima/velorbit/releases/latest">Download</a>
     </p>
-    <p class="fine" id="release">All downloads, and what changed, are on the <a href="https://github.com/yumima/velorbit/releases">release page</a>.</p>
-    <p class="fine">Clones + Downloads: <span id="count" data-clones="89" data-unique="34" data-built="30">119</span> (unique: <span id="count-unique">64</span>)</p>
+    <p class="fine" id="release">All packages and changes: <a href="https://github.com/yumima/velorbit/releases">releases</a>.</p>
+    <p class="fine">Clones + Downloads: <span id="count" data-clones="89" data-unique="34" data-built="36">125</span> (unique: <span id="count-unique">70</span>)</p>
   </section>
 
   <section class="shots" aria-label="Screens">
-    <figure><a href="assets/screens/twann-chasseral-climb.jpg" class="zoom" data-shot="twann-chasseral-climb"><img src="assets/screens/twann-chasseral-climb.jpg" alt="A rider climbing from Twann above Lake Biel towards the Chasseral, with power, speed, map and elevation profile on screen" loading="lazy"></a><figcaption>Twann to the Chasseral</figcaption></figure>
-    <figure><a href="assets/screens/chasseral-drone-evening.jpg" class="zoom" data-shot="chasseral-drone-evening"><img src="assets/screens/chasseral-drone-evening.jpg" alt="Drone view of the road over the Chasseral's high pastures at sunset" loading="lazy"></a><figcaption>The Chasseral at sunset, from the drone</figcaption></figure>
-    <figure><a href="assets/screens/page-mill-climb.jpg" class="zoom" data-shot="page-mill-climb"><img src="assets/screens/page-mill-climb.jpg" alt="A rider climbing Page Mill Road between oaks in the Santa Cruz Mountains" loading="lazy"></a><figcaption>Page Mill Road, from a Ride with GPS link</figcaption></figure>
-    <figure><a href="assets/screens/alpenbrevet-furka-group-climb.jpg" class="zoom" data-shot="alpenbrevet-furka-group-climb"><img src="assets/screens/alpenbrevet-furka-group-climb.jpg" alt="Riders climbing the Furka pass, with power, grade, map and elevation profile beside the road" loading="lazy"></a><figcaption>Furka pass, with friends</figcaption></figure>
-    <figure><a href="assets/screens/wada-hairpin-autumn-group.jpg" class="zoom" data-shot="wada-hairpin-autumn-group"><img src="assets/screens/wada-hairpin-autumn-group.jpg" alt="A group on an autumn hairpin in Japan" loading="lazy"></a><figcaption>Wada pass in autumn</figcaption></figure>
-    <figure><a href="assets/screens/grosse-scheidegg-winter.jpg" class="zoom" data-shot="grosse-scheidegg-winter"><img src="assets/screens/grosse-scheidegg-winter.jpg" alt="A rider on a snowy Alpine road between fir trees" loading="lazy"></a><figcaption>Grosse Scheidegg in winter</figcaption></figure>
-    <figure><a href="assets/screens/fuji-lake-spring.jpg" class="zoom" data-shot="fuji-lake-spring"><img src="assets/screens/fuji-lake-spring.jpg" alt="A forest road with cherry trees in blossom" loading="lazy"></a><figcaption>Near Mount Fuji in spring</figcaption></figure>
-    <figure><a href="assets/screens/alpenbrevet-furka-drone.jpg" class="zoom" data-shot="alpenbrevet-furka-drone"><img src="assets/screens/alpenbrevet-furka-drone.jpg" alt="Drone view high above the Furka road" loading="lazy"></a><figcaption>The drone camera</figcaption></figure>
-    <figure><a href="assets/screens/saimaa-ridge-evening.jpg" class="zoom" data-shot="saimaa-ridge-evening"><img src="assets/screens/saimaa-ridge-evening.jpg" alt="An evening ride along a Finnish lake ridge" loading="lazy"></a><figcaption>Saimaa ridge at dusk</figcaption></figure>
+    <figure><a href="assets/screens/twann-chasseral-climb.jpg" class="zoom" data-shot="twann-chasseral-climb"><img src="assets/screens/twann-chasseral-climb.jpg" alt="A rider climbing from Twann above Lake Biel towards the Chasseral, with power, speed, map and elevation profile on screen" loading="lazy"></a><figcaption>Twann – Chasseral, Switzerland</figcaption></figure>
+    <figure><a href="assets/screens/chasseral-drone-evening.jpg" class="zoom" data-shot="chasseral-drone-evening"><img src="assets/screens/chasseral-drone-evening.jpg" alt="Drone view of the road over the Chasseral's high pastures at sunset" loading="lazy"></a><figcaption>Chasseral, drone camera, evening</figcaption></figure>
+    <figure><a href="assets/screens/page-mill-climb.jpg" class="zoom" data-shot="page-mill-climb"><img src="assets/screens/page-mill-climb.jpg" alt="A rider climbing Page Mill Road between oaks in the Santa Cruz Mountains" loading="lazy"></a><figcaption>Page Mill Road, California (Ride with GPS link)</figcaption></figure>
+    <figure><a href="assets/screens/alpenbrevet-furka-group-climb.jpg" class="zoom" data-shot="alpenbrevet-furka-group-climb"><img src="assets/screens/alpenbrevet-furka-group-climb.jpg" alt="Riders climbing the Furka pass, with power, grade, map and elevation profile beside the road" loading="lazy"></a><figcaption>Furka pass, group ride</figcaption></figure>
+    <figure><a href="assets/screens/wada-hairpin-autumn-group.jpg" class="zoom" data-shot="wada-hairpin-autumn-group"><img src="assets/screens/wada-hairpin-autumn-group.jpg" alt="A group on an autumn hairpin in Japan" loading="lazy"></a><figcaption>Wada pass, Japan, autumn</figcaption></figure>
+    <figure><a href="assets/screens/grosse-scheidegg-winter.jpg" class="zoom" data-shot="grosse-scheidegg-winter"><img src="assets/screens/grosse-scheidegg-winter.jpg" alt="A rider on a snowy Alpine road between fir trees" loading="lazy"></a><figcaption>Grosse Scheidegg, Switzerland, winter</figcaption></figure>
+    <figure><a href="assets/screens/fuji-lake-spring.jpg" class="zoom" data-shot="fuji-lake-spring"><img src="assets/screens/fuji-lake-spring.jpg" alt="A forest road with cherry trees in blossom" loading="lazy"></a><figcaption>Mount Fuji area, spring</figcaption></figure>
+    <figure><a href="assets/screens/alpenbrevet-furka-drone.jpg" class="zoom" data-shot="alpenbrevet-furka-drone"><img src="assets/screens/alpenbrevet-furka-drone.jpg" alt="Drone view high above the Furka road" loading="lazy"></a><figcaption>Furka, drone camera</figcaption></figure>
+    <figure><a href="assets/screens/saimaa-ridge-evening.jpg" class="zoom" data-shot="saimaa-ridge-evening"><img src="assets/screens/saimaa-ridge-evening.jpg" alt="An evening ride along a Finnish lake ridge" loading="lazy"></a><figcaption>Saimaa, Finland, dusk</figcaption></figure>
   </section>
 
   <h2 id="features">Features</h2>
-  <ul>
-    <li><b>Ride with GPS routes</b>: paste a public route's link, no account needed; connect your account to search your own routes and collections. Or open a GPX, TCX or FIT file.</li>
-    <li><b>A real 3D world</b>: terrain, roads, buildings and trees from open map data, with seasons, weather and time of day, and cameras from your own view to a drone high above.</li>
-    <li><b>The trainer follows the road</b>: grade and resistance over FTMS; virtual gears when you ride a single cog.</li>
-    <li><b>Rides upload themselves</b> to Strava, Ride with GPS or intervals.icu once connected, and retry when you were offline.</li>
-    <li><b>Workouts and FTP tests</b>, on their own or along a route, and today's planned workouts from intervals.icu.</li>
-    <li><b>Group rides</b> with friends, peer to peer, with voice chat; also ghosts, pacers and video rides.</li>
-    <li><b>History and analysis</b> of your rides, kept on your computer as FIT files.</li>
-  </ul>
+  <table>
+    <tbody>
+      <tr><th>Trainers</th><td>FTMS, Tacx FE-C over BLE. Gradient simulation, difficulty scaling. 24 virtual gears for single-cog drivetrains (Zwift Cog).</td></tr>
+      <tr><th>Sensors</th><td>Heart rate, cycling power, speed and cadence (standard GATT profiles).</td></tr>
+      <tr><th>Shift inputs</th><td>Zwift Ride, Zwift Click and Click v2, Shimano Di2 (D-Fly), keyboard, phone on the local network.</td></tr>
+      <tr><th>Routes</th><td>Ride with GPS links (public routes without account), Ride with GPS account routes and collections, GPX/TCX/FIT files. Elevation corrected from a terrain model.</td></tr>
+      <tr><th>Route library</th><td>Public catalogue beside the rider's own routes. Search by name, place, creator; filter by length, climbing, terrain, country. Updated daily; submissions reviewed via GitHub.</td></tr>
+      <tr><th>3D scene</th><td>Terrain, roads, buildings, vegetation from OpenStreetMap and Mapterhorn. Time of day, weather, seasons. First-person, chase, drone cameras.</td></tr>
+      <tr><th>Recording</th><td>FIT at 1 Hz: position, altitude, grade, distance, speed, power, cadence, heart rate.</td></tr>
+      <tr><th>Uploads</th><td>Strava, Ride with GPS, intervals.icu with the rider's own credentials; retried on failure.</td></tr>
+      <tr><th>Other</th><td>Structured workouts, FTP tests, video rides, ghosts, pacers, peer-to-peer group rides with voice, ride history and analysis. Dark or light appearance.</td></tr>
+    </tbody>
+  </table>
 
   <h2 id="install">Install</h2>
   <table>
-    <thead><tr><th>Computer</th><th>Install</th></tr></thead>
+    <thead><tr><th>System</th><th>Package</th><th>Install</th></tr></thead>
     <tbody>
-      <tr><td>Windows 10 or 11</td><td>Open the <code>.msi</code>. If Windows says it protects your PC, choose <b>More info</b>, then <b>Run anyway</b>.</td></tr>
-      <tr><td>macOS 11 or later, Apple silicon or Intel</td><td>Open the <code>.dmg</code> and drag Velorbit onto Applications. The first time, open <b>System Settings → Privacy &amp; Security</b> and choose <b>Open Anyway</b>.</td></tr>
-      <tr><td>Linux, x86-64 or arm64</td><td>Allow the <code>.AppImage</code> to run as a program (in its properties), open it and choose <b>Install</b>. Velorbit is then in your applications menu and dock. No root needed. Or in a terminal:<br><code>curl -fsSL https://yumima.github.io/velorbit/install.sh | sh</code></td></tr>
+      <tr><td>Windows 10/11 x86-64</td><td class="nowrap"><code>.msi</code></td><td>Run it. Unsigned: SmartScreen → <b>More info → Run anyway</b>.</td></tr>
+      <tr><td>macOS 11+ (arm64, x86-64)</td><td class="nowrap"><code>.dmg</code></td><td>Copy to Applications. Unsigned: <b>System Settings → Privacy &amp; Security → Open Anyway</b>.</td></tr>
+      <tr><td>Linux x86-64, arm64</td><td class="nowrap"><code>.AppImage</code></td><td><code>chmod +x</code>, run, choose <b>Install</b>. No root. Or:<br><code>curl -fsSL https://yumima.github.io/velorbit/install.sh | sh</code></td></tr>
     </tbody>
   </table>
   <p class="fine">
-    You need a Bluetooth adapter and a smart trainer. Windows and macOS ask first because the downloads are not signed with a paid
-    certificate. Velorbit updates itself on Windows and Linux when you agree. To uninstall, open <b>Settings → About → Uninstall Velorbit…</b>; your rides and settings stay unless you tick otherwise.
+    Requires Bluetooth LE, a Vulkan or Metal GPU, about 3 GB of disk, and internet access while a
+    route is prepared. Updates: Windows and Linux install new releases in the background (off under
+    <b>Settings → About</b>); macOS links to the release. Uninstall: <b>Settings → About → Uninstall
+    Velorbit…</b>; user data is kept unless removal is selected.
   </p>
 </main>
 
@@ -89,8 +91,8 @@
     <a href="https://github.com/yumima/velorbit/issues">report a problem</a>
   </p>
   <p class="fine">
-    Built on <a href="https://github.com/ORQWA/ORQWA">ORQWA</a>. Not affiliated with or endorsed by Ride with GPS, Strava, Zwift,
-    Wahoo or Elite. Map data © OpenStreetMap contributors, terrain from Mapterhorn. Written by AI. Free to use, at your own risk.
+    Derived from <a href="https://github.com/ORQWA/ORQWA">ORQWA</a>. Not affiliated with Ride with GPS, Strava, Zwift, Wahoo or
+    Elite. Map data © OpenStreetMap contributors; terrain: Mapterhorn. Written with AI assistance; no warranty.
   </p>
 </footer>
 
@@ -128,7 +130,7 @@
     return a;
   }));
   const note = document.getElementById("release");
-  note.firstChild.textContent = "Version " + release.tag_name.replace(/^v/, "") + ". All downloads, and what changed, are on the ";
+  note.firstChild.textContent = "Version " + release.tag_name.replace(/^v/, "") + ". All packages and changes: ";
 })();
 </script>
 <script>
