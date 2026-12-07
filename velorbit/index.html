@@ -94,17 +94,26 @@
 </footer>
 
 <script>
-// The download buttons, from the latest release, all alike; this computer's first. The release
-// page otherwise.
+// The buttons for this computer's download, from the latest release; the release page otherwise.
 (async () => {
   const kinds = [
     { os: "windows", label: "Windows", suffix: "-windows-x86_64.msi" },
     { os: "mac", label: "macOS", suffix: "-macos-universal.dmg" },
-    { os: "linux", label: "Linux x86-64", suffix: "-linux-x86_64.AppImage" },
-    { os: "linux", label: "Linux arm64", suffix: "-linux-arm64.AppImage" },
+    { os: "linux", arch: "x86", label: "Linux x86-64", suffix: "-linux-x86_64.AppImage" },
+    { os: "linux", arch: "arm", label: "Linux arm64", suffix: "-linux-arm64.AppImage" },
   ];
   const ua = navigator.userAgent.toLowerCase();
-  const here = /windows/.test(ua) ? "windows" : /mac os|macintosh/.test(ua) ? "mac" : /linux|x11/.test(ua) && !/android/.test(ua) ? "linux" : "";
+  const os = /windows/.test(ua) ? "windows" : /mac os|macintosh/.test(ua) ? "mac" : /linux|x11/.test(ua) && !/android/.test(ua) ? "linux" : "";
+  // A Linux computer is one of the two: Chromium says which when asked, Firefox's user agent
+  // names it (Linux aarch64); x86-64 when neither tells.
+  let arch = /aarch64|arm64|armv8/.test(ua) ? "arm" : "x86";
+  if (os === "linux" && navigator.userAgentData) {
+    try {
+      const hints = await navigator.userAgentData.getHighEntropyValues(["architecture"]);
+      if (hints.architecture) arch = hints.architecture === "arm" ? "arm" : "x86";
+    } catch {}
+  }
+  const mine = (k) => k.os === os && (!k.arch || k.arch === arch);
   let release;
   try {
     const answer = await fetch("https://api.github.com/repos/yumima/velorbit/releases/latest");
@@ -115,11 +124,11 @@
     .map((k) => ({ ...k, asset: release.assets.find((a) => a.name.startsWith("Velorbit-") && a.name.endsWith(k.suffix)) }))
     .filter((k) => k.asset);
   if (!found.length) return;
-  found.sort((a, b) => (b.os === here) - (a.os === here));
+  found.sort((a, b) => mine(b) - mine(a));
   const buttons = document.getElementById("downloads");
   buttons.replaceChildren(...found.map((k) => {
     const a = document.createElement("a");
-    a.className = "button";
+    a.className = mine(k) || !os ? "button" : "button ghost";
     a.href = k.asset.browser_download_url;
     a.textContent = "Download for " + k.label + " ";
     const size = document.createElement("small");
