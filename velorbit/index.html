@@ -38,7 +38,7 @@
       <a class="button" href="https://github.com/yumima/velorbit/releases/latest">Download</a>
     </p>
     <p class="fine" id="release">All packages and changes: <a href="https://github.com/yumima/velorbit/releases">releases</a>.</p>
-    <p class="fine">Clones + Downloads: <span id="count" data-clones="89" data-unique="34" data-built="43">132</span> (unique: <span id="count-unique">77</span>)</p>
+    <p class="fine">Clones + Downloads: <span id="count" data-clones="89" data-unique="34" data-built="46">135</span> (unique: <span id="count-unique">80</span>)</p>
   </section>
 
   <section class="shots" aria-label="Screens">
@@ -71,9 +71,11 @@
     <tbody>
       <tr><td>Windows 10/11 x86-64</td><td class="nowrap"><code>.msi</code></td><td>Run it. Unsigned: SmartScreen → <b>More info → Run anyway</b>.</td></tr>
       <tr><td>macOS 11+ (arm64, x86-64)</td><td class="nowrap"><code>.dmg</code></td><td>Copy to Applications. Unsigned: <b>System Settings → Privacy &amp; Security → Open Anyway</b>.</td></tr>
-      <tr><td>Linux x86-64, arm64</td><td class="nowrap"><code>.AppImage</code></td><td><code>chmod +x</code>, run, choose <b>Install</b>. No root. Or:<br><code>curl -fsSL https://yumima.github.io/velorbit/install.sh | sh</code></td></tr>
+      <tr><td>Linux x86-64, arm64</td><td class="nowrap"><code>.AppImage</code></td><td><code>chmod +x</code>, run, choose <b>Install</b>. No root. Or the one-line installer below.</td></tr>
     </tbody>
   </table>
+  <p>Linux, from a terminal: downloads the AppImage for this computer and installs it.</p>
+  <div class="cmd"><code tabindex="0" data-prompt="$">curl -fsSL https://yumima.github.io/velorbit/install.sh | sh</code><button type="button" class="cmd-copy" hidden aria-label="Copy the command" title="Copy"><svg class="i-copy" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M0 6.75C0 5.784.784 5 1.75 5h1.5a.75.75 0 0 1 0 1.5h-1.5a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-1.5a.75.75 0 0 1 1.5 0v1.5A1.75 1.75 0 0 1 9.25 16h-7.5A1.75 1.75 0 0 1 0 14.25Z"/><path fill="currentColor" d="M5 1.75C5 .784 5.784 0 6.75 0h7.5C15.216 0 16 .784 16 1.75v7.5A1.75 1.75 0 0 1 14.25 11h-7.5A1.75 1.75 0 0 1 5 9.25Zm1.75-.25a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-7.5a.25.25 0 0 0-.25-.25Z"/></svg><svg class="i-done" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M13.78 4.22a.75.75 0 0 1 0 1.06l-7.25 7.25a.75.75 0 0 1-1.06 0L2.22 9.28a.751.751 0 0 1 1.06-1.06L6 10.94l6.72-6.72a.75.75 0 0 1 1.06 0Z"/></svg><span class="cmd-said" aria-live="polite"></span></button></div>
   <p class="fine">
     Requires Bluetooth LE, a Vulkan or Metal GPU, about 3 GB of disk, and internet access while a
     route is prepared. Updates: Windows and Linux install new releases in the background (off under
@@ -162,5 +164,6 @@
 })();
 </script>
 <script src="assets/zoom.js" defer></script>
+<script src="assets/copy.js" defer></script>
 </body>
 </html>
