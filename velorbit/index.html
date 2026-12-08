@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Velorbit: indoor cycling for Bluetooth smart trainers</title>
-<meta name="description" content="Indoor cycling application for Bluetooth LE smart trainers. Ride with GPS, GPX, TCX and FIT routes as 3D scenes; FTMS and FE-C trainer control; FIT recording. Windows, macOS, Linux. GPL-3.0.">
+<title>Velorbit: open-source indoor cycling</title>
+<meta name="description" content="Open-source indoor cycling app for smart trainers: real routes in 3D. Windows, macOS, Linux.">
 <meta property="og:title" content="Velorbit">
-<meta property="og:description" content="Indoor cycling application for Bluetooth LE smart trainers. Windows, macOS, Linux. GPL-3.0.">
+<meta property="og:description" content="Open-source indoor cycling app for smart trainers. Windows, macOS, Linux.">
 <meta property="og:image" content="https://yumima.github.io/velorbit/assets/screens/alpenbrevet-furka-group-climb.jpg">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css?v=1e6b4ea1afd0"><!-- the stylesheet's hash, put in at the deploy -->
@@ -28,12 +28,8 @@
 
 <main>
   <section id="download">
-    <h1>Indoor cycling for Bluetooth smart trainers</h1>
-    <p class="lede">
-      Converts a route (Ride with GPS link, GPX, TCX or FIT) into a 3D scene from OpenStreetMap and
-      terrain data, sends the route gradient to the trainer and records the ride as FIT. Runs
-      locally; no account or server. Windows, macOS, Linux. GPL-3.0.
-    </p>
+    <h1>Open-source indoor cycling</h1>
+    <p class="lede">Real routes in 3D on your smart trainer. Free, no account. Windows, macOS, Linux.</p>
     <p id="downloads">
       <a class="button" href="https://github.com/yumima/velorbit/releases/latest">Download</a>
     </p>
@@ -53,15 +49,14 @@
   <h2 id="features">Features</h2>
   <table>
     <tbody>
-      <tr><th>Trainers</th><td>FTMS, Tacx FE-C over BLE. Gradient simulation, difficulty scaling. 24 virtual gears for single-cog drivetrains (Zwift Cog).</td></tr>
-      <tr><th>Sensors</th><td>Heart rate, cycling power, speed and cadence (standard GATT profiles).</td></tr>
-      <tr><th>Shift inputs</th><td>Zwift Ride, Zwift Click and Click v2, Shimano Di2 (D-Fly), keyboard, phone on the local network.</td></tr>
-      <tr><th>Routes</th><td>Ride with GPS links (public routes without account), Ride with GPS account routes and collections, GPX/TCX/FIT files. Elevation corrected from a terrain model.</td></tr>
-      <tr><th>Route library</th><td>Public catalogue beside the rider's own routes. Search by name, place, creator; filter by length, climbing, terrain, country. Updated daily; submissions reviewed via GitHub.</td></tr>
-      <tr><th>3D scene</th><td>Terrain, roads, buildings, vegetation from OpenStreetMap and Mapterhorn. Time of day, weather, seasons. First-person, chase, drone cameras.</td></tr>
-      <tr><th>Recording</th><td>FIT at 1 Hz: position, altitude, grade, distance, speed, power, cadence, heart rate.</td></tr>
-      <tr><th>Uploads</th><td>Strava, Ride with GPS, intervals.icu with the rider's own credentials; retried on failure.</td></tr>
-      <tr><th>Other</th><td>Structured workouts, FTP tests, video rides, ghosts, pacers, peer-to-peer group rides with voice, ride history and analysis. Dark or light appearance.</td></tr>
+      <tr><th>Trainers</th><td>FTMS and Tacx FE-C over Bluetooth. Virtual gears.</td></tr>
+      <tr><th>Sensors</th><td>Heart rate, power, cadence.</td></tr>
+      <tr><th>Shifters</th><td>Zwift Ride, Zwift Click, Shimano Di2, keyboard, phone.</td></tr>
+      <tr><th>Routes</th><td>Ride with GPS, GPX, TCX, FIT. Public route library.</td></tr>
+      <tr><th>3D world</th><td>OpenStreetMap roads, buildings and terrain. Weather, seasons, time of day.</td></tr>
+      <tr><th>Rides</th><td>FIT recording. Upload to Strava, Ride with GPS, intervals.icu.</td></tr>
+      <tr><th>Training</th><td>Workouts, FTP tests, ghosts, pacers, video rides, ride analysis.</td></tr>
+      <tr><th>Group rides</th><td>Peer to peer, with voice.</td></tr>
     </tbody>
   </table>
 
@@ -69,18 +64,16 @@
   <table>
     <thead><tr><th>System</th><th>Package</th><th>Install</th></tr></thead>
     <tbody>
-      <tr><td>Windows 10/11 x86-64</td><td class="nowrap"><code>.msi</code></td><td>Run it. Unsigned: SmartScreen → <b>More info → Run anyway</b>.</td></tr>
-      <tr><td>macOS 11+ (arm64, x86-64)</td><td class="nowrap"><code>.dmg</code></td><td>Copy to Applications. Unsigned: <b>System Settings → Privacy &amp; Security → Open Anyway</b>.</td></tr>
-      <tr><td>Linux x86-64, arm64</td><td class="nowrap"><code>.AppImage</code></td><td><code>chmod +x</code>, run, choose <b>Install</b>. No root. Or the one-line installer below.</td></tr>
+      <tr><td>Windows 10/11 x86-64</td><td class="nowrap"><code>.msi</code></td><td>Run it. SmartScreen: <b>More info → Run anyway</b>.</td></tr>
+      <tr><td>macOS 11+ (arm64, x86-64)</td><td class="nowrap"><code>.dmg</code></td><td>Copy to Applications. First start: <b>System Settings → Privacy &amp; Security → Open Anyway</b>.</td></tr>
+      <tr><td>Linux x86-64, arm64</td><td class="nowrap"><code>.AppImage</code></td><td><code>chmod +x</code>, run, choose <b>Install</b>. Or the command below.</td></tr>
     </tbody>
   </table>
-  <p>Linux, from a terminal: downloads the AppImage for this computer and installs it.</p>
+  <p>Linux, from a terminal:</p>
   <div class="cmd"><code tabindex="0" data-prompt="$">curl -fsSL https://yumima.github.io/velorbit/install.sh | sh</code><button type="button" class="cmd-copy" hidden aria-label="Copy the command" title="Copy"><svg class="i-copy" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M0 6.75C0 5.784.784 5 1.75 5h1.5a.75.75 0 0 1 0 1.5h-1.5a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-1.5a.75.75 0 0 1 1.5 0v1.5A1.75 1.75 0 0 1 9.25 16h-7.5A1.75 1.75 0 0 1 0 14.25Z"/><path fill="currentColor" d="M5 1.75C5 .784 5.784 0 6.75 0h7.5C15.216 0 16 .784 16 1.75v7.5A1.75 1.75 0 0 1 14.25 11h-7.5A1.75 1.75 0 0 1 5 9.25Zm1.75-.25a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-7.5a.25.25 0 0 0-.25-.25Z"/></svg><svg class="i-done" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M13.78 4.22a.75.75 0 0 1 0 1.06l-7.25 7.25a.75.75 0 0 1-1.06 0L2.22 9.28a.751.751 0 0 1 1.06-1.06L6 10.94l6.72-6.72a.75.75 0 0 1 1.06 0Z"/></svg><span class="cmd-said" aria-live="polite"></span></button></div>
   <p class="fine">
-    Requires Bluetooth LE, a Vulkan or Metal GPU, about 3 GB of disk, and internet access while a
-    route is prepared. Updates: Windows and Linux install new releases in the background (off under
-    <b>Settings → About</b>); macOS links to the release. Uninstall: <b>Settings → About → Uninstall
-    Velorbit…</b>; user data is kept unless removal is selected.
+    Needs Bluetooth LE, a Vulkan or Metal GPU and 3 GB of disk. Updates and uninstall:
+    <b>Settings → About</b>.
   </p>
 </main>
 
