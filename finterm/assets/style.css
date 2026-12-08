@@ -104,3 +104,9 @@ dialog.zoom .zoom-bar{position:absolute;left:0;right:0;bottom:0;height:44px;disp
 dialog.zoom button{background:rgba(255,255,255,.12);color:inherit;border:1px solid rgba(255,255,255,.25);border-radius:6px;font:inherit;padding:4px 12px;cursor:pointer}
 dialog.zoom button:hover{background:rgba(255,255,255,.22)}
 dialog.zoom .zoom-close{position:absolute;top:10px;right:12px;font-size:20px;line-height:1;padding:6px 10px}
+/* one row: the projects | this page's name | its links (two rows on a narrow screen) */
+header.top{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px 20px;padding:10px 16px;min-height:53px;border-bottom:1px solid var(--line)}
+header.top nav.projects{padding:0;border:0;justify-self:start}
+header.top .brand{grid-column:2;justify-self:center}
+header.top nav.links{grid-column:3;justify-self:end;justify-content:flex-end}
+@media (max-width:760px){header.top{grid-template-columns:auto 1fr}header.top nav.projects{grid-column:1/-1}header.top .brand{grid-column:1;justify-self:start}header.top nav.links{grid-column:2}}
