@@ -19,6 +19,9 @@ nav .cta,nav span.cta[aria-current]{background:var(--accent);color:var(--accent-
 .counter{color:var(--muted,inherit);font-size:15px;opacity:.85}
 nav.projects{padding:6px 16px;border-bottom:1px solid var(--line)}
 nav.projects [aria-current]{color:var(--accent);font-weight:600}
+/* each project in its own page's accent */
+nav.projects a[href="/finterm/"]{color:#f0a020}nav.projects a[href="/hearth/"]{color:#e08b4f}nav.projects a[href="/velorbit/"]{color:#2eb0ff}
+@media (prefers-color-scheme: light){nav.projects a[href="/finterm/"]{color:#c47a00}nav.projects a[href="/hearth/"]{color:#b4541a}nav.projects a[href="/velorbit/"]{color:#0a7fd0}}
 h1{font-size:clamp(26px,5vw,38px);line-height:1.2;margin:32px 0 12px}
 h2{margin-top:36px;border-bottom:1px solid var(--line);padding-bottom:4px}
 .lede{font-size:18px;color:var(--fg)}
