@@ -29,5 +29,12 @@
     "-linux-x86_64.AppImage": 3,
     "-macos-universal.dmg": 2,
     "-windows-x86_64.msi": 3
+  },
+  "v0.9.4": {
+    "-android-arm64.apk": 1,
+    "-linux-arm64.AppImage": 1,
+    "-linux-x86_64.AppImage": 2,
+    "-macos-universal.dmg": 2,
+    "-windows-x86_64.msi": 6
   }
 }
