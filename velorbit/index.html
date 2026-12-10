@@ -93,6 +93,22 @@
 // Every release, read once for the buttons and the counts below.
 window.velorbitReleases = fetch("https://api.github.com/repos/yumima/velorbit/releases?per_page=100")
   .then((answer) => (answer.ok ? answer.json() : Promise.reject(answer.status)));
+// The app's downloads by how the package's name ends, over every release: those GitHub lists,
+// and the earlier ones deleted there, whose counts are kept here.
+window.velorbitDownloads = (async () => {
+  const answer = await fetch("downloads.json", { cache: "no-cache" });
+  if (!answer.ok) throw answer.status;
+  const kept = await answer.json();
+  const sums = {};
+  const add = (end, n) => { sums[end] = (sums[end] || 0) + n; };
+  for (const release of Object.values(kept)) for (const [end, n] of Object.entries(release)) add(end, n);
+  for (const release of await window.velorbitReleases) {
+    if (release.tag_name in kept) continue;
+    const start = "Velorbit-" + release.tag_name.replace(/^v/, "");
+    for (const a of release.assets) if (a.name.startsWith(start)) add(a.name.slice(start.length), a.download_count);
+  }
+  return sums;
+})();
 // The buttons for this computer's download, from the latest release, each with how often its
 // kind was downloaded over every release; the release page otherwise.
 (async () => {
@@ -115,15 +131,12 @@ window.velorbitReleases = fetch("https://api.github.com/repos/yumima/velorbit/re
     } catch {}
   }
   const mine = (k) => k.os === os && (!k.arch || k.arch === arch);
-  let releases, release;
+  let release, downloads;
   try {
-    releases = await window.velorbitReleases;
-    release = releases.find((r) => !r.draft && !r.prerelease);
+    release = (await window.velorbitReleases).find((r) => !r.draft && !r.prerelease);
+    downloads = await window.velorbitDownloads;
   } catch { return; }
   if (!release) return;
-  const downloads = (k) => releases.reduce((sum, r) => sum + r.assets
-    .filter((a) => a.name.startsWith("Velorbit-") && a.name.endsWith(k.suffix))
-    .reduce((n, a) => n + a.download_count, 0), 0);
   const found = kinds
     .map((k) => ({ ...k, asset: release.assets.find((a) => a.name.startsWith("Velorbit-") && a.name.endsWith(k.suffix)) }))
     .filter((k) => k.asset);
@@ -136,7 +149,7 @@ window.velorbitReleases = fetch("https://api.github.com/repos/yumima/velorbit/re
     a.href = k.asset.browser_download_url;
     a.textContent = "Download for " + k.label + " ";
     const size = document.createElement("small");
-    const count = downloads(k);
+    const count = downloads[k.suffix] || 0;
     size.textContent = Math.round(k.asset.size / 1e6) + " MB · " + count.toLocaleString("en") +
       (count === 1 ? " download" : " downloads");
     a.append(size);
@@ -157,10 +170,7 @@ window.velorbitReleases = fetch("https://api.github.com/repos/yumima/velorbit/re
   const clones = +el.dataset.clones, unique = +el.dataset.unique;
   let downloads = +el.dataset.built;
   try {
-    let now = 0;
-    for (const release of await window.velorbitReleases) {
-      for (const a of release.assets) if (a.name.startsWith("Velorbit-")) now += a.download_count;
-    }
+    const now = Object.values(await window.velorbitDownloads).reduce((sum, n) => sum + n, 0);
     downloads = Math.max(downloads, now);
   } catch { return; }
   el.textContent = (clones + downloads).toLocaleString("en");
