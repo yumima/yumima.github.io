@@ -34,7 +34,7 @@
       <a class="button" href="https://github.com/yumima/velorbit/releases/latest">Download</a>
     </p>
     <p class="fine" id="release">All packages and changes: <a href="https://github.com/yumima/velorbit/releases">releases</a>.</p>
-    <p class="fine">Clones + Downloads: <span id="count" data-clones="1933" data-unique="350" data-built="65">1998</span> (unique: <span id="count-unique">415</span>)</p>
+    <p class="fine">Clones + Downloads: <span id="count" data-clones="1933" data-unique="350" data-built="80">2013</span> (unique: <span id="count-unique">430</span>)</p>
   </section>
 
   <section class="shots" aria-label="Screens">
@@ -143,7 +143,9 @@ window.velorbitReleases = fetch("https://api.github.com/repos/yumima/velorbit/re
     return a;
   }));
   const note = document.getElementById("release");
-  note.firstChild.textContent = "Version " + release.tag_name.replace(/^v/, "") + ". All packages and changes: ";
+  // The commit it was built from, as the app's own version names it; a branch name is none.
+  const commit = /^[0-9a-f]{40}$/.test(release.target_commitish) ? "-" + release.target_commitish.slice(0, 7) : "";
+  note.firstChild.textContent = "Version " + release.tag_name.replace(/^v/, "") + commit + ". All packages and changes: ";
 })();
 </script>
 <script>
