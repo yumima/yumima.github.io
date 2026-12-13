@@ -34,7 +34,7 @@
       <a class="button" href="https://github.com/yumima/velorbit/releases/latest">Download</a>
     </p>
     <p class="fine" id="release">All packages and changes: <a href="https://github.com/yumima/velorbit/releases">releases</a>.</p>
-    <p class="fine">Clones + Downloads: <span id="count" data-clones="2644" data-unique="634" data-built="105">2749</span> (unique: <span id="count-unique">739</span>)</p>
+    <p class="fine"><abbr title="T: total, U: unique cloners">Clones</abbr> (T: <span id="clones">2644</span>, U: <span id="clones-unique">634</span>), <abbr title="T: total over every release; GitHub counts no unique downloads">Downloads</abbr> (T: <span id="count" data-built="105">105</span>)</p>
   </section>
 
   <section class="shots" aria-label="Screens">
@@ -163,19 +163,21 @@ window.velorbitDownloads = (async () => {
 })();
 </script>
 <script>
-// Clones (kept from GitHub's owner-only traffic, as of the deploy) plus the app's downloads over
-// every release, which GitHub gives anyone: read again here, so the figure is current. It never
-// shows less than the deploy wrote.
+// Clones come from GitHub's owner-only traffic, kept as of the deploy. The app's downloads over
+// every release GitHub gives anyone: read again here, so the figure is current. It never shows
+// less than the deploy wrote. GitHub counts downloads only in total, so they have no unique figure.
+for (const id of ["clones", "clones-unique", "count"]) {
+  const el = document.getElementById(id);
+  el.textContent = (+el.textContent).toLocaleString("en");
+}
 (async () => {
   const el = document.getElementById("count");
-  const clones = +el.dataset.clones, unique = +el.dataset.unique;
   let downloads = +el.dataset.built;
   try {
     const now = Object.values(await window.velorbitDownloads).reduce((sum, n) => sum + n, 0);
     downloads = Math.max(downloads, now);
   } catch { return; }
-  el.textContent = (clones + downloads).toLocaleString("en");
-  document.getElementById("count-unique").textContent = (unique + downloads).toLocaleString("en");
+  el.textContent = downloads.toLocaleString("en");
 })();
 </script>
 <script src="assets/zoom.js" defer></script>
