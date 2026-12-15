@@ -34,7 +34,7 @@
       <a class="button" href="https://github.com/yumima/velorbit/releases/latest">Download</a>
     </p>
     <p class="fine" id="release">All packages and changes: <a href="https://github.com/yumima/velorbit/releases">releases</a>.</p>
-    <p class="fine">Clones (total: <span id="clones">2861</span>, unique: <span id="clones-unique">731</span>), Downloads (total: <span id="count" data-built="165">165</span>)</p>
+    <p class="fine">Clones (total: <span id="clones">2861</span>, unique: <span id="clones-unique">731</span>), Downloads (total: <span id="count" data-built="172">172</span>)</p>
   </section>
 
   <section class="shots" aria-label="Screens">
@@ -157,9 +157,11 @@ window.velorbitDownloads = (async () => {
     return a;
   }));
   const note = document.getElementById("release");
-  // The commit it was built from, as the app's own version names it; a branch name is none.
-  const commit = /^[0-9a-f]{40}$/.test(release.target_commitish) ? "-" + release.target_commitish.slice(0, 7) : "";
-  note.firstChild.textContent = "Version " + release.tag_name.replace(/^v/, "") + commit + ". All packages and changes: ";
+  // When it was published, in the visitor's own time.
+  const published = release.published_at ? ", " + new Date(release.published_at).toLocaleString("en", {
+    day: "numeric", month: "long", year: "numeric", hour: "2-digit", minute: "2-digit", timeZoneName: "short",
+  }) : "";
+  note.firstChild.textContent = "Version " + release.tag_name.replace(/^v/, "") + published + ". All packages and changes: ";
 })();
 </script>
 <script>
