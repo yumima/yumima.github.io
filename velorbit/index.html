@@ -9,7 +9,7 @@
 <meta property="og:description" content="Open-source indoor cycling app for smart trainers. Windows, macOS, Linux.">
 <meta property="og:image" content="https://yumima.github.io/velorbit/assets/screens/ride-poster.jpg">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=1f8bd7212d7f"><!-- the stylesheet's hash, put in at the deploy -->
+<link rel="stylesheet" href="style.css?v=8af4e23b8dae"><!-- the stylesheet's hash, put in at the deploy -->
 </head>
 <body>
 <header class="top">
@@ -68,13 +68,18 @@
       <tr><td><a href="https://github.com/yumima/velorbit/releases/latest" data-package="-linux-x86_64.AppImage">Linux x86-64</a>, <a href="https://github.com/yumima/velorbit/releases/latest" data-package="-linux-arm64.AppImage">arm64</a></td><td class="nowrap"><code>.AppImage</code></td><td><code>chmod +x</code>, run, choose <b>Install</b>. Or from a terminal:
         <div class="cmd"><code tabindex="0" data-prompt="$">curl -fsSL https://yumima.github.io/velorbit/install.sh | sh</code><button type="button" class="cmd-copy" hidden aria-label="Copy the command" title="Copy"><svg class="i-copy" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M0 6.75C0 5.784.784 5 1.75 5h1.5a.75.75 0 0 1 0 1.5h-1.5a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-1.5a.75.75 0 0 1 1.5 0v1.5A1.75 1.75 0 0 1 9.25 16h-7.5A1.75 1.75 0 0 1 0 14.25Z"/><path fill="currentColor" d="M5 1.75C5 .784 5.784 0 6.75 0h7.5C15.216 0 16 .784 16 1.75v7.5A1.75 1.75 0 0 1 14.25 11h-7.5A1.75 1.75 0 0 1 5 9.25Zm1.75-.25a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-7.5a.25.25 0 0 0-.25-.25Z"/></svg><svg class="i-done" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M13.78 4.22a.75.75 0 0 1 0 1.06l-7.25 7.25a.75.75 0 0 1-1.06 0L2.22 9.28a.751.751 0 0 1 1.06-1.06L6 10.94l6.72-6.72a.75.75 0 0 1 1.06 0Z"/></svg><span class="cmd-said" aria-live="polite"></span></button></div></td><td class="num">x86-64 <span data-downloads="-linux-x86_64.AppImage">–</span><br>arm64 <span data-downloads="-linux-arm64.AppImage">–</span></td></tr>
       <tr><td><a href="https://github.com/yumima/velorbit/releases/latest" data-package="-android-arm64.apk">Android 10+, 64-bit tablet (phones at Low)</a></td><td class="nowrap"><code>.apk</code></td><td>Open it on the device and allow your browser to <b>install unknown apps</b>, then <b>Install</b>. Play Protect: <b>More details → Install anyway</b>.</td><td class="num"><span data-downloads="-android-arm64.apk">–</span></td></tr>
-      <tr><td>Update</td><td></td><td>Linux: by itself, ready at the next start.<br>Windows: by itself when you quit; allow it when Windows asks.<br>Android: <b>Settings → About → Check for updates → Update now</b>, allow the install, open Velorbit again.<br>macOS: download the new <code>.dmg</code> and replace the app in Applications.</td><td></td></tr>
     </tbody>
   </table>
-  <p class="fine">
-    Needs Bluetooth LE, a Vulkan or Metal GPU and 3 GB of disk; on Android also 3 GB of RAM. Uninstall:
-    <b>Settings → About</b>.
-  </p>
+  <table class="notes">
+    <tbody>
+      <tr><th>Bluetooth</th><td>Low Energy (LE).</td></tr>
+      <tr><th>GPU</th><td>Vulkan or Metal.</td></tr>
+      <tr><th>Storage</th><td>3 GB of disk.</td></tr>
+      <tr><th>Memory</th><td>On Android, 3 GB of RAM.</td></tr>
+      <tr><th>Update</th><td>Linux: by itself, ready at the next start.<br>Windows: by itself when you quit; allow it when Windows asks.<br>Android: <b>Settings → About → Check for updates → Update now</b>, allow the install, open Velorbit again.<br>macOS: download the new <code>.dmg</code> and replace the app in Applications.</td></tr>
+      <tr><th>Uninstall</th><td><b>Settings → About</b>.</td></tr>
+    </tbody>
+  </table>
 </main>
 
 <footer class="bottom">
