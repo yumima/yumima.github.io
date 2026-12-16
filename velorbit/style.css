@@ -52,3 +52,9 @@ header.top nav.projects{padding:0;border:0;justify-self:start}
 header.top .brand{grid-column:2;justify-self:center}
 header.top nav.links{grid-column:3;justify-self:end;justify-content:flex-end}
 @media (max-width:760px){header.top{grid-template-columns:auto 1fr}header.top nav.projects{grid-column:1/-1}header.top .brand{grid-column:1;justify-self:start}header.top nav.links{grid-column:2}}
+/* in the install table: as wide as its column, which it doesn't stretch; a longer command scrolls */
+td .cmd{margin:8px 0 4px;contain:inline-size;min-width:260px}
+td a[data-package]{overflow-wrap:normal}
+td .cmd>code{font-size:12px;padding:8px 10px}
+td .cmd-copy{min-width:36px;padding:0 9px}
+@media (min-width:961px){td .cmd{min-width:506px}td:has(a[data-package]){min-width:180px}}
