@@ -33,6 +33,7 @@ th{color:var(--muted);font-weight:600;white-space:nowrap}
 code{font:14px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--card);border:1px solid var(--line);border-radius:5px;padding:1px 5px;overflow-wrap:anywhere}
 footer.bottom{margin-top:48px;padding-bottom:40px;border-top:1px solid var(--line)}
 .nowrap{white-space:nowrap}
+.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 
 /* A command to paste in a terminal: a bar with a copy button (assets/copy.js). */
 .cmd{display:flex;align-items:stretch;max-width:688px;margin:12px 0;background:var(--card);border:1.5px solid var(--frame);border-radius:8px;overflow:hidden}

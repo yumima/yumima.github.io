@@ -9,7 +9,7 @@
 <meta property="og:description" content="Open-source indoor cycling app for smart trainers. Windows, macOS, Linux.">
 <meta property="og:image" content="https://yumima.github.io/velorbit/assets/screens/ride-poster.jpg">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=f90a5109c236"><!-- the stylesheet's hash, put in at the deploy -->
+<link rel="stylesheet" href="style.css?v=5f28666523c8"><!-- the stylesheet's hash, put in at the deploy -->
 </head>
 <body>
 <header class="top">
@@ -61,12 +61,12 @@
 
   <h2 id="install">Install</h2>
   <table>
-    <thead><tr><th>System</th><th>Package</th><th>Install</th></tr></thead>
+    <thead><tr><th>System</th><th>Package</th><th>Install</th><th class="num">Downloads</th></tr></thead>
     <tbody>
-      <tr><td><a href="https://github.com/yumima/velorbit/releases/latest" data-package="-windows-x86_64.msi">Windows 10/11 x86-64</a></td><td class="nowrap"><code>.msi</code></td><td>Run it. SmartScreen: <b>More info → Run anyway</b>.</td></tr>
-      <tr><td><a href="https://github.com/yumima/velorbit/releases/latest" data-package="-macos-universal.dmg">macOS 11+ (arm64, x86-64)</a></td><td class="nowrap"><code>.dmg</code></td><td>Copy to Applications. First start: <b>System Settings → Privacy &amp; Security → Open Anyway</b>.</td></tr>
-      <tr><td><a href="https://github.com/yumima/velorbit/releases/latest" data-package="-linux-x86_64.AppImage">Linux x86-64</a>, <a href="https://github.com/yumima/velorbit/releases/latest" data-package="-linux-arm64.AppImage">arm64</a></td><td class="nowrap"><code>.AppImage</code></td><td><code>chmod +x</code>, run, choose <b>Install</b>. Or the command below.</td></tr>
-      <tr><td><a href="https://github.com/yumima/velorbit/releases/latest" data-package="-android-arm64.apk">Android 10+, 64-bit tablet (phones at Low)</a></td><td class="nowrap"><code>.apk</code></td><td>Open it on the device and allow your browser to <b>install unknown apps</b>, then <b>Install</b>. Play Protect: <b>More details → Install anyway</b>.</td></tr>
+      <tr><td><a href="https://github.com/yumima/velorbit/releases/latest" data-package="-windows-x86_64.msi">Windows 10/11 x86-64</a></td><td class="nowrap"><code>.msi</code></td><td>Run it. SmartScreen: <b>More info → Run anyway</b>.</td><td class="num"><span data-downloads="-windows-x86_64.msi">–</span></td></tr>
+      <tr><td><a href="https://github.com/yumima/velorbit/releases/latest" data-package="-macos-universal.dmg">macOS 11+ (arm64, x86-64)</a></td><td class="nowrap"><code>.dmg</code></td><td>Copy to Applications. First start: <b>System Settings → Privacy &amp; Security → Open Anyway</b>.</td><td class="num"><span data-downloads="-macos-universal.dmg">–</span></td></tr>
+      <tr><td><a href="https://github.com/yumima/velorbit/releases/latest" data-package="-linux-x86_64.AppImage">Linux x86-64</a>, <a href="https://github.com/yumima/velorbit/releases/latest" data-package="-linux-arm64.AppImage">arm64</a></td><td class="nowrap"><code>.AppImage</code></td><td><code>chmod +x</code>, run, choose <b>Install</b>. Or the command below.</td><td class="num">x86-64 <span data-downloads="-linux-x86_64.AppImage">–</span><br>arm64 <span data-downloads="-linux-arm64.AppImage">–</span></td></tr>
+      <tr><td><a href="https://github.com/yumima/velorbit/releases/latest" data-package="-android-arm64.apk">Android 10+, 64-bit tablet (phones at Low)</a></td><td class="nowrap"><code>.apk</code></td><td>Open it on the device and allow your browser to <b>install unknown apps</b>, then <b>Install</b>. Play Protect: <b>More details → Install anyway</b>.</td><td class="num"><span data-downloads="-android-arm64.apk">–</span></td></tr>
     </tbody>
   </table>
   <p>Linux, from a terminal:</p>
@@ -140,7 +140,10 @@ for (const id of ["clones", "clones-unique", "count"]) {
   const el = document.getElementById("count");
   let downloads = +el.dataset.built;
   try {
-    const now = Object.values(await window.velorbitDownloads).reduce((sum, n) => sum + n, 0);
+    const kinds = await window.velorbitDownloads;
+    for (const cell of document.querySelectorAll("[data-downloads]"))
+      cell.textContent = (kinds[cell.dataset.downloads] || 0).toLocaleString("en");
+    const now = Object.values(kinds).reduce((sum, n) => sum + n, 0);
     downloads = Math.max(downloads, now);
   } catch { return; }
   el.textContent = downloads.toLocaleString("en");
