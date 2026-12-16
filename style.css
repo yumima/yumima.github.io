@@ -17,6 +17,7 @@ header.top nav a:hover{color:var(--accent)}
 header.top nav .cta{background:var(--accent);color:var(--accent-fg);padding:4px 12px;border-radius:6px;font-weight:600}
 main{max-width:960px;margin:0 auto;padding:0 16px 96px}
 h1{font-size:clamp(26px,5vw,38px);line-height:1.2;margin:32px 0 12px;text-wrap:balance}
+.motto{font-size:clamp(20px,3.3vw,30px);text-align:center}
 h2{font-size:21px;margin:44px 0 8px}
 .lead{font-size:19px;color:var(--dim)}.dim{color:var(--dim);font-size:15px}
 a{color:var(--accent)}
