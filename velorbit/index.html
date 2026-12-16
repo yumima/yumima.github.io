@@ -38,7 +38,12 @@
   </section>
 
   <figure class="ride">
-    <video controls muted loop playsinline preload="none" poster="assets/screens/ride-poster.jpg" width="1600" height="900" aria-label="Group rides on the Chasseral and the Furka pass, the gear changing on the screen as the road eases (no sound)"><source src="assets/screens/ride.mp4" type="video/mp4"></video>
+    <video autoplay controls muted loop playsinline preload="none" poster="assets/screens/ride-poster.jpg" width="1600" height="900" aria-label="Group rides on the Chasseral and the Furka pass, the gear changing on the screen as the road eases (no sound)"><source src="assets/screens/ride.mp4" type="video/mp4"></video>
+    <script>
+    // Not by itself for visitors who ask for less motion or to save data: play starts it.
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches || navigator.connection?.saveData)
+      document.querySelector(".ride video").autoplay = false;
+    </script>
     <figcaption>Group rides on the Chasseral and the Furka pass, Switzerland (29 s, no sound)</figcaption>
   </figure>
 
