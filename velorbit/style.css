@@ -30,29 +30,11 @@ h2{margin-top:40px;border-bottom:1px solid var(--line);padding-bottom:4px}
 .ride{margin:24px 0}
 .ride video{width:100%;height:auto;aspect-ratio:16/9;border:1px solid var(--line);border-radius:8px;display:block;background:#000}
 .ride figcaption{color:var(--muted);font-size:13px;margin-top:4px}
-.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px;margin:24px 0}
-.shots figure{margin:0}
-.shots figcaption{color:var(--muted);font-size:13px;margin-top:4px}
-.shots img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border:1px solid var(--line);border-radius:8px;display:block}
-.shots a:hover img{border-color:var(--accent)}
 table{border-collapse:collapse;width:100%;display:block;overflow-x:auto;font-size:15px}
 th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
 th{color:var(--muted);font-weight:600;white-space:nowrap}
 code{font:14px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--card);border:1px solid var(--line);border-radius:5px;padding:1px 5px;overflow-wrap:anywhere}
 footer.bottom{margin-top:48px;padding-bottom:40px;border-top:1px solid var(--line)}
-/* The screen viewer (assets/zoom.js), as finterm's. */
-.shots a.zoom{display:block;cursor:zoom-in}
-.shots a.zoom:hover img,.shots a.zoom:focus-visible img{border-color:var(--accent)}
-dialog.zoom{padding:0;border:0;max-width:none;max-height:none;inset:0;width:auto;height:auto;margin:0;background:rgba(0,0,0,.92);color:#e6edf3}
-dialog.zoom::backdrop{background:transparent}
-dialog.zoom .zoom-stage{position:absolute;inset:0 0 44px;overflow:auto;overscroll-behavior:contain;display:flex}
-dialog.zoom img{margin:auto;max-width:100%;max-height:100%;cursor:default;display:block}
-dialog.zoom.fits img{cursor:zoom-in}
-dialog.zoom.full img{max-width:none;max-height:none;cursor:zoom-out}
-dialog.zoom .zoom-bar{position:absolute;left:0;right:0;bottom:0;height:44px;display:flex;align-items:center;justify-content:center;gap:12px;font-size:14px}
-dialog.zoom button{background:rgba(255,255,255,.12);color:inherit;border:1px solid rgba(255,255,255,.25);border-radius:6px;font:inherit;padding:4px 12px;cursor:pointer}
-dialog.zoom button:hover{background:rgba(255,255,255,.22)}
-dialog.zoom .zoom-close{position:absolute;top:10px;right:12px;font-size:20px;line-height:1;padding:6px 10px}
 .nowrap{white-space:nowrap}
 
 /* A command to paste in a terminal: a bar with a copy button (assets/copy.js). */
