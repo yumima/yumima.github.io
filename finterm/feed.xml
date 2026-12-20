@@ -1,4 +1,305 @@
-<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en"><generator uri="https://jekyllrb.com/" version="3.10.0">Jekyll</generator><link href="https://yumima.github.io/finterm/feed.xml" rel="self" type="application/atom+xml" /><link href="https://yumima.github.io/finterm/" rel="alternate" type="text/html" hreflang="en" /><updated>2026-12-20T12:36:13+00:00</updated><id>https://yumima.github.io/finterm/feed.xml</id><title type="html">finterm</title><subtitle>Financial terminal for markets, stocks and the economy: quant research, strategy building, backtesting, AI agents. Runs locally, no cloud server, no SaaS, no signup. Linux, Windows and macOS. Publishes a one-page weekly brief: markets, economy, insider and fund moves, screen leaders.</subtitle><entry><title type="html">Weekly brief, December 13, 2026</title><link href="https://yumima.github.io/finterm/brief/2026-12-07/" rel="alternate" type="text/html" title="Weekly brief, December 13, 2026" /><published>2026-12-07T00:00:00+00:00</published><updated>2026-12-07T00:00:00+00:00</updated><id>https://yumima.github.io/finterm/brief/insider-buying</id><content type="html" xml:base="https://yumima.github.io/finterm/brief/2026-12-07/"><![CDATA[<!-- issue 2026-W50 stamp 20261213T160255Z -->
+<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en"><generator uri="https://jekyllrb.com/" version="3.10.0">Jekyll</generator><link href="https://yumima.github.io/finterm/feed.xml" rel="self" type="application/atom+xml" /><link href="https://yumima.github.io/finterm/" rel="alternate" type="text/html" hreflang="en" /><updated>2026-12-20T17:59:08+00:00</updated><id>https://yumima.github.io/finterm/feed.xml</id><title type="html">finterm</title><subtitle>Financial terminal for markets, stocks and the economy: quant research, strategy building, backtesting, AI agents. Runs locally, no cloud server, no SaaS, no signup. Linux, Windows and macOS. Publishes a one-page weekly brief: markets, economy, insider and fund moves, screen leaders.</subtitle><entry><title type="html">Weekly brief, December 20, 2026</title><link href="https://yumima.github.io/finterm/brief/2026-12-14/" rel="alternate" type="text/html" title="Weekly brief, December 20, 2026" /><published>2026-12-14T00:00:00+00:00</published><updated>2026-12-14T00:00:00+00:00</updated><id>https://yumima.github.io/finterm/brief/insider-buying</id><content type="html" xml:base="https://yumima.github.io/finterm/brief/2026-12-14/"><![CDATA[<!-- issue 2026-W51 stamp 20261220T165306Z -->
+
+<h2 id="at-a-glance">At a glance</h2>
+
+<p><em>No market call: this week’s closes could not be read.</em></p>
+
+<p><strong>Past week:</strong> 55% of US stocks above $2B rose, 48% are above their 200-day average; strongest Electronic Technology, weakest Consumer Durables (median stock).</p>
+
+<p><strong>Week ahead:</strong> Core PCE Price Index (Wed), Final GDP (Wed), Final GDP Price Index (Wed).</p>
+
+<h2 id="markets-and-economy">Markets and economy</h2>
+
+<p><em>The figures could not be read this week.</em></p>
+
+<h2 id="week-ahead-dec-2125">Week ahead, Dec 21–25</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th>Day</th>
+      <th>US releases (Eastern time)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Wed 23</td>
+      <td>8:30 Core PCE Price Index, Final GDP, Final GDP Price Index</td>
+    </tr>
+  </tbody>
+</table>
+
+<table>
+  <thead>
+    <tr>
+      <th>Earnings, 7 days</th>
+      <th>Company</th>
+      <th style="text-align: right">A year ago</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>PAYX</td>
+      <td>PAYCHEX INC</td>
+      <td style="text-align: right">Fri Dec 19</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Expected by the calendar and by the same report a year ago (SEC 8-K); dates can move. 1 more not confirmed.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Priced this week</th>
+      <th>Company</th>
+      <th style="text-align: right">Date</th>
+      <th style="text-align: right">Price</th>
+      <th style="text-align: right">Size</th>
+      <th style="text-align: right">First day</th>
+      <th style="text-align: right">Return</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>LIS</td>
+      <td>LIS Technologies Inc</td>
+      <td style="text-align: right">Wed Dec 16</td>
+      <td style="text-align: right">$6.00</td>
+      <td style="text-align: right">$18.6M</td>
+      <td style="text-align: right">+17.2%</td>
+      <td style="text-align: right">+133.0%</td>
+    </tr>
+    <tr>
+      <td>KACQU</td>
+      <td>Kartoon Studios Acquisition Corp (SPAC)</td>
+      <td style="text-align: right">Wed Dec 16</td>
+      <td style="text-align: right">$10.00</td>
+      <td style="text-align: right">$115.0M</td>
+      <td style="text-align: right">—</td>
+      <td style="text-align: right">—</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Size = price × shares offered. First day: the first session’s close against the IPO price; return: to the Dec 18 close.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Next week</th>
+      <th>Company</th>
+      <th style="text-align: right">Expected</th>
+      <th style="text-align: right">Price range</th>
+      <th style="text-align: right">Shares</th>
+      <th style="text-align: right">Size</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>FFM</td>
+      <td>Fairmount Biotech Opportunities Corp. (SPAC)</td>
+      <td style="text-align: right">~Mon Dec 21</td>
+      <td style="text-align: right">$10.00</td>
+      <td style="text-align: right">7.5M</td>
+      <td style="text-align: right">$75.0M</td>
+    </tr>
+    <tr>
+      <td>LARSU</td>
+      <td>Laris Growth Acquisition Corp. (SPAC)</td>
+      <td style="text-align: right">~Mon Dec 21</td>
+      <td style="text-align: right">$10.00</td>
+      <td style="text-align: right">15.0M</td>
+      <td style="text-align: right">$150.0M</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Expected: the exchange calendar’s date; ~ = finterm’s estimate from the company’s SEC steps. Size = shares × the range’s midpoint. Pricing can slip.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Lock-up ends</th>
+      <th>Company</th>
+      <th style="text-align: right">Date</th>
+      <th style="text-align: right">Term</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>DPC</td>
+      <td>DPC Holdings PLC</td>
+      <td style="text-align: right">Mon Dec 21</td>
+      <td style="text-align: right">180 days</td>
+    </tr>
+    <tr>
+      <td>DSC</td>
+      <td>DSC Holdings Ltd.</td>
+      <td style="text-align: right">Mon Dec 21</td>
+      <td style="text-align: right">180 days</td>
+    </tr>
+    <tr>
+      <td>SIND</td>
+      <td>Sinda Ltd.</td>
+      <td style="text-align: right">Tue Dec 22</td>
+      <td style="text-align: right">180 days</td>
+    </tr>
+    <tr>
+      <td>BSP</td>
+      <td>Bending Spoons S.p.A.</td>
+      <td style="text-align: right">Sun Dec 27</td>
+      <td style="text-align: right">180 days</td>
+    </tr>
+    <tr>
+      <td>ITG</td>
+      <td>ITG, Inc./DE/</td>
+      <td style="text-align: right">Sun Dec 27</td>
+      <td style="text-align: right">180 days</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>1 lock-up not confirmed by the prospectus is left out. Lock-ups from the final prospectus; early releases are not modelled.</p>
+
+<h2 id="stocks">Stocks</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th>Funds added</th>
+      <th style="text-align: right">Net</th>
+      <th style="text-align: right">Adds / cuts</th>
+      <th>Funds trimmed</th>
+      <th style="text-align: right">Net</th>
+      <th style="text-align: right">Adds / cuts</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>INTC</td>
+      <td style="text-align: right">+$9.5B</td>
+      <td style="text-align: right">81 / 35</td>
+      <td>SPCX</td>
+      <td style="text-align: right">−$10.0B</td>
+      <td style="text-align: right">83 / 55</td>
+    </tr>
+    <tr>
+      <td>META</td>
+      <td style="text-align: right">+$9.5B</td>
+      <td style="text-align: right">150 / 109</td>
+      <td>PM</td>
+      <td style="text-align: right">−$7.7B</td>
+      <td style="text-align: right">10 / 20</td>
+    </tr>
+    <tr>
+      <td>AMZN</td>
+      <td style="text-align: right">+$7.7B</td>
+      <td style="text-align: right">140 / 119</td>
+      <td>MU</td>
+      <td style="text-align: right">−$7.3B</td>
+      <td style="text-align: right">88 / 74</td>
+    </tr>
+    <tr>
+      <td>ORCL</td>
+      <td style="text-align: right">+$5.7B</td>
+      <td style="text-align: right">44 / 21</td>
+      <td>NVDA</td>
+      <td style="text-align: right">−$7.0B</td>
+      <td style="text-align: right">135 / 143</td>
+    </tr>
+    <tr>
+      <td>DHR</td>
+      <td style="text-align: right">+$5.0B</td>
+      <td style="text-align: right">30 / 35</td>
+      <td>AMAT</td>
+      <td style="text-align: right">−$6.7B</td>
+      <td style="text-align: right">48 / 62</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>13F positions at Sep 30, 2026, filed to Dec 8, 8,904 managers, against each manager’s previous filing. Counted: US-listed companies (no funds), changes of $25M or more by managers with at most 1,000 positions; dollars are share changes at the filings’ own prices. Splits and new listings are taken out.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Screen leaders</th>
+      <th>First names</th>
+      <th style="text-align: right">Record a year (t)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Buffett Value</td>
+      <td>BKE, DECK, IT</td>
+      <td style="text-align: right">−0.1% (0.0)</td>
+    </tr>
+    <tr>
+      <td>Peter Lynch Value</td>
+      <td>DAC, CTVA, MLI</td>
+      <td style="text-align: right">+25.3% (+3.0)</td>
+    </tr>
+    <tr>
+      <td>RS Leaders</td>
+      <td>MGRT, KOD, MRNA</td>
+      <td style="text-align: right">+1.3% (+0.4)</td>
+    </tr>
+    <tr>
+      <td>Momentum 12-1</td>
+      <td>MGRT, SLS, MRNA</td>
+      <td style="text-align: right">+1.5% (+0.6)</td>
+    </tr>
+    <tr>
+      <td>CAN SLIM</td>
+      <td>SEZL, SN, MGNI</td>
+      <td style="text-align: right">not tested</td>
+    </tr>
+    <tr>
+      <td>Breakout Leaders</td>
+      <td>NTSK, VRDN, S</td>
+      <td style="text-align: right">+0.2% (+0.1)</td>
+    </tr>
+    <tr>
+      <td>Magic Formula</td>
+      <td>SNDK, WEX, HRB</td>
+      <td style="text-align: right">+0.1% (+0.1)</td>
+    </tr>
+    <tr>
+      <td>Piotroski F-Score ≥ 8</td>
+      <td>CTVA, SEB, CNX</td>
+      <td style="text-align: right">+1.5% (+1.2)</td>
+    </tr>
+    <tr>
+      <td>Quality + Momentum</td>
+      <td>ETON, CDNA, SNDK</td>
+      <td style="text-align: right">+1.0% (+0.5)</td>
+    </tr>
+    <tr>
+      <td>Trending Value</td>
+      <td>SLDE, PBF, ADT</td>
+      <td style="text-align: right">+0.8% (+0.3)</td>
+    </tr>
+    <tr>
+      <td>Leader Pullback</td>
+      <td>BRZE, ADT, VRNS</td>
+      <td style="text-align: right">−0.17R</td>
+    </tr>
+    <tr>
+      <td>Low Volatility</td>
+      <td>TXNM, BRK-B, L</td>
+      <td style="text-align: right">−3.0% (−1.1)</td>
+    </tr>
+  </tbody>
+</table>
+
+<p><strong>On three or more screens:</strong> ATEN (4), CDNA (4), ETON (4), FIGS (4), GKOS (4), MU (4), SNDK (4), TENB (4). <strong>On a screen, funds adding:</strong> PLTR (2).</p>
+
+<p>As of the 2026-12-18 close. Screen output, not a recommendation. Record: each screen against the equal-weighted S&amp;P 500 in finterm’s backtest (R = per trade, in units of risk).</p>
+
+<p>Made with <a href="https://yumima.github.io/finterm/">finterm</a>, an open-source research terminal.</p>
+
+<p><em>General, impersonal information compiled mechanically from public data. The market stance and the screens are the output of fixed rules, the same for every reader: not advice fitted to anyone’s circumstances, not a recommendation of any security, not an offer. finterm and its authors are not registered investment advisers or broker-dealers, receive no compensation from any company listed, and may hold securities named here. Backtests are hypothetical; past results do not predict future returns. Data may contain errors: verify against the filings. Sources: SEC EDGAR (Forms 4, 13F, S-1, F-1, 424B and 8-K); Federal Reserve, BEA, BLS, DOL and EIA via FRED, Federal Reserve Bank of St. Louis; release dates via the ForexFactory calendar; IPO dates, prices, ranges and sizes from the Nasdaq IPO calendar, and IPO returns computed from Yahoo Finance closes; the market stance, screens and breadth computed by finterm from S&amp;P 500, VIX, TradingView and Yahoo Finance data, none of which is reproduced.</em></p>]]></content><author><name></name></author><summary type="html"><![CDATA[The market at a glance, markets, economy and the week ahead, earnings ahead, IPOs priced, IPOs ahead, lock-ups, fund moves, screen leaders — the week to December 20, 2026, on one page.]]></summary></entry><entry><title type="html">Weekly brief, December 13, 2026</title><link href="https://yumima.github.io/finterm/brief/2026-12-07/" rel="alternate" type="text/html" title="Weekly brief, December 13, 2026" /><published>2026-12-07T00:00:00+00:00</published><updated>2026-12-07T00:00:00+00:00</updated><id>https://yumima.github.io/finterm/brief/insider-buying</id><content type="html" xml:base="https://yumima.github.io/finterm/brief/2026-12-07/"><![CDATA[<!-- issue 2026-W50 stamp 20261213T160255Z -->
 
 <h2 id="at-a-glance">At a glance</h2>
 
