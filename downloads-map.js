@@ -52,8 +52,10 @@
     });
     before = Object.assign({}, n, { of: projects.join() });
     var where = codes.filter(function (c) { return c !== "XX" && c !== "T1"; }).length;
-    total.textContent = !projects.length ? "Tick a project to see its downloads."
-      : number(all) + (all === 1 ? " download" : " downloads") + " from " + number(where) + (where === 1 ? " country" : " countries");
+    var word = document.createElement("span"); // left out where there is no room for it
+    word.textContent = all === 1 ? " download" : " downloads";
+    if (projects.length) total.replaceChildren(number(all), word, " from " + number(where) + (where === 1 ? " country" : " countries"));
+    else total.textContent = "None ticked";
     key.replaceChildren.apply(key, top.map(function (t, i) {
       var li = document.createElement("li"), low = i ? top[i - 1] + 1 : 1, mark = document.createElement("i");
       mark.dataset.step = shade(i, top.length);
