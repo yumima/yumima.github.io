@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en"><generator uri="https://jekyllrb.com/" version="3.10.0">Jekyll</generator><link href="https://yumima.github.io/finterm/feed.xml" rel="self" type="application/atom+xml" /><link href="https://yumima.github.io/finterm/" rel="alternate" type="text/html" hreflang="en" /><updated>2026-12-21T04:26:44+00:00</updated><id>https://yumima.github.io/finterm/feed.xml</id><title type="html">finterm</title><subtitle>Financial terminal for markets, stocks and the economy: quant research, strategy building, backtesting, AI agents. Runs locally, no cloud server, no SaaS, no signup. Linux, Windows and macOS. Publishes a one-page weekly brief: markets, economy, insider and fund moves, screen leaders.</subtitle><entry><title type="html">Weekly brief, December 20, 2026</title><link href="https://yumima.github.io/finterm/brief/2026-12-14/" rel="alternate" type="text/html" title="Weekly brief, December 20, 2026" /><published>2026-12-14T00:00:00+00:00</published><updated>2026-12-14T00:00:00+00:00</updated><id>https://yumima.github.io/finterm/brief/insider-buying</id><content type="html" xml:base="https://yumima.github.io/finterm/brief/2026-12-14/"><![CDATA[<!-- issue 2026-W51 stamp 20261220T181525Z -->
+<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en"><generator uri="https://jekyllrb.com/" version="3.10.0">Jekyll</generator><link href="https://yumima.github.io/finterm/feed.xml" rel="self" type="application/atom+xml" /><link href="https://yumima.github.io/finterm/" rel="alternate" type="text/html" hreflang="en" /><updated>2026-12-21T04:45:30+00:00</updated><id>https://yumima.github.io/finterm/feed.xml</id><title type="html">finterm</title><subtitle>Financial terminal for markets, stocks and the economy: quant research, strategy building, backtesting, AI agents. Runs locally, no cloud server, no SaaS, no signup. Linux, Windows and macOS. Publishes a one-page weekly brief: markets, economy, insider and fund moves, screen leaders.</subtitle><entry><title type="html">Weekly brief, December 20, 2026</title><link href="https://yumima.github.io/finterm/brief/2026-12-14/" rel="alternate" type="text/html" title="Weekly brief, December 20, 2026" /><published>2026-12-14T00:00:00+00:00</published><updated>2026-12-14T00:00:00+00:00</updated><id>https://yumima.github.io/finterm/brief/insider-buying</id><content type="html" xml:base="https://yumima.github.io/finterm/brief/2026-12-14/"><![CDATA[<!-- issue 2026-W51 stamp 20261221T044444Z -->
 
 <h2 id="at-a-glance">At a glance</h2>
 
@@ -286,59 +286,49 @@
 <table>
   <thead>
     <tr>
-      <th>Funds added</th>
-      <th style="text-align: right">Net</th>
-      <th style="text-align: right">Adds / cuts</th>
-      <th>Funds trimmed</th>
-      <th style="text-align: right">Net</th>
-      <th style="text-align: right">Adds / cuts</th>
+      <th>Insider buying</th>
+      <th>Company</th>
+      <th style="text-align: right">Insiders</th>
+      <th style="text-align: right">Reported</th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td>INTC</td>
-      <td style="text-align: right">+$9.5B</td>
-      <td style="text-align: right">81 / 35</td>
-      <td>SPCX</td>
-      <td style="text-align: right">−$10.0B</td>
-      <td style="text-align: right">83 / 55</td>
+      <td>LOGC</td>
+      <td>ContextLogic Holdings Inc.</td>
+      <td style="text-align: right">2</td>
+      <td style="text-align: right">$3.3M</td>
     </tr>
     <tr>
-      <td>META</td>
-      <td style="text-align: right">+$9.5B</td>
-      <td style="text-align: right">150 / 109</td>
-      <td>PM</td>
-      <td style="text-align: right">−$7.7B</td>
-      <td style="text-align: right">10 / 20</td>
+      <td>USAR</td>
+      <td>USA Rare Earth, Inc.</td>
+      <td style="text-align: right">2</td>
+      <td style="text-align: right">$2.8M</td>
     </tr>
     <tr>
-      <td>AMZN</td>
-      <td style="text-align: right">+$7.7B</td>
-      <td style="text-align: right">140 / 119</td>
-      <td>MU</td>
-      <td style="text-align: right">−$7.3B</td>
-      <td style="text-align: right">88 / 74</td>
+      <td>TFIN</td>
+      <td>Triumph Financial, Inc.</td>
+      <td style="text-align: right">2</td>
+      <td style="text-align: right">$2.3M</td>
     </tr>
     <tr>
-      <td>ORCL</td>
-      <td style="text-align: right">+$5.7B</td>
-      <td style="text-align: right">44 / 21</td>
-      <td>NVDA</td>
-      <td style="text-align: right">−$7.0B</td>
-      <td style="text-align: right">135 / 143</td>
+      <td>MTDR</td>
+      <td>Matador Resources Co</td>
+      <td style="text-align: right">6</td>
+      <td style="text-align: right">$985.4K</td>
     </tr>
     <tr>
-      <td>DHR</td>
-      <td style="text-align: right">+$5.0B</td>
-      <td style="text-align: right">30 / 35</td>
-      <td>AMAT</td>
-      <td style="text-align: right">−$6.7B</td>
-      <td style="text-align: right">48 / 62</td>
+      <td>SPTX</td>
+      <td>Seaport Therapeutics, Inc.</td>
+      <td style="text-align: right">4</td>
+      <td style="text-align: right">$800.0K</td>
     </tr>
   </tbody>
 </table>
 
-<p>13F positions at Sep 30, 2026, filed to Dec 8, 8,904 managers, against each manager’s previous filing. Counted: US-listed companies (no funds), changes of $25M or more by managers with at most 1,000 positions; dollars are share changes at the filings’ own prices. Splits and new listings are taken out.</p>
+<p>41 companies with two or more insiders buying on the open market, $50K or more (Form 4, 7 days); largest by dollars. <a href="https://yumima.github.io/finterm/insider-cluster-buys/">Full list</a>. In finterm’s 2025–26 study a looser form of this signal beat SPY by a median 1.8% over the next month (a lone insider’s buy: 1.2%) and trailed it by 0.2% over three (<a href="https://github.com/yumima/finterm/blob/main/plans/research/form4_forward_returns_2026-09.md">method</a>).</p>
+
+<p><strong>Fund moves:</strong> no new quarter; 13F positions at Sep 30, 2026 are still the latest. Most added: INTC, META, AMZN. Most trimmed: SPCX, PM, MU. The next quarter’s filings are due in mid-February.</p>
 
 <table>
   <thead>
@@ -361,12 +351,12 @@
     </tr>
     <tr>
       <td>RS Leaders</td>
-      <td>MGRT, KOD, MRNA</td>
+      <td>KOD, MRNA, XERS</td>
       <td style="text-align: right">+1.3% (+0.4)</td>
     </tr>
     <tr>
       <td>Momentum 12-1</td>
-      <td>MGRT, SLS, MRNA</td>
+      <td>SLS, MRNA, ETON</td>
       <td style="text-align: right">+1.5% (+0.6)</td>
     </tr>
     <tr>
@@ -406,21 +396,21 @@
     </tr>
     <tr>
       <td>Low Volatility</td>
-      <td>TXNM, BRK-B, L</td>
+      <td>BRK-B, L, ATO</td>
       <td style="text-align: right">−3.0% (−1.1)</td>
     </tr>
   </tbody>
 </table>
 
-<p><strong>Correction, Dec 20:</strong> Corteva (CTVA) was listed second under Peter Lynch Value and first under Piotroski F-Score; both rows are corrected above. Corteva spun off its seed business on Oct 1, 2026, and the screens set the smaller company’s price against earnings from before the spin-off, which made it look far cheaper than it is.</p>
+<p><strong>Correction, Dec 20:</strong> an earlier edition of this brief listed Corteva (CTVA) under Peter Lynch Value and Piotroski F-Score. Corteva spun off its seed business on Oct 1, 2026, and the screens set the smaller company’s price against earnings from before the spin-off, which made it look far cheaper than it is.</p>
 
-<p><strong>On three or more screens:</strong> ATEN (4), CDNA (4), ETON (4), FIGS (4), GKOS (4), MU (4), SNDK (4), TENB (4). <strong>On a screen, funds adding:</strong> PLTR (2).</p>
+<p><strong>On three or more screens:</strong> ATEN (4), CDNA (4), ETON (4), FIGS (4), GKOS (4), HNGE (4), MU (4), SNDK (4). <strong>On a screen, funds adding:</strong> PLTR (2).</p>
 
-<p>As of the 2026-12-18 close. Screen output, not a recommendation. Record: each screen against the equal-weighted S&amp;P 500 in finterm’s backtest (R = per trade, in units of risk).</p>
+<p>As of the 2026-12-18 close. Screen output, not a recommendation. Record: each screen against the equal-weighted S&amp;P 500 in finterm’s backtest (R = per trade, in units of risk). 14 companies with a recent spin-off left out of the screens that read earnings.</p>
 
 <p>Made with <a href="https://yumima.github.io/finterm/">finterm</a>, an open-source research terminal.</p>
 
-<p><em>General, impersonal information compiled mechanically from public data. The market stance and the screens are the output of fixed rules, the same for every reader: not advice fitted to anyone’s circumstances, not a recommendation of any security, not an offer. finterm and its authors are not registered investment advisers or broker-dealers, receive no compensation from any company listed, and may hold securities named here. Backtests are hypothetical; past results do not predict future returns. Data may contain errors: verify against the filings. Sources: SEC EDGAR (Forms 4, 13F, S-1, F-1, 424B and 8-K); Federal Reserve, BEA, BLS, DOL and EIA via FRED, Federal Reserve Bank of St. Louis; release dates via the ForexFactory calendar; IPO dates, prices, ranges and sizes from the Nasdaq IPO calendar, and IPO returns computed from Yahoo Finance closes; the market stance, screens and breadth computed by finterm from S&amp;P 500, VIX, TradingView and Yahoo Finance data, none of which is reproduced.</em></p>]]></content><author><name></name></author><summary type="html"><![CDATA[The market at a glance, markets, economy and the week ahead, earnings ahead, IPOs priced, IPOs ahead, lock-ups, fund moves, screen leaders — the week to December 20, 2026, on one page.]]></summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="https://yumima.github.io/finterm/assets/brief/2026-12-14.png" /><media:content medium="image" url="https://yumima.github.io/finterm/assets/brief/2026-12-14.png" xmlns:media="http://search.yahoo.com/mrss/" /></entry><entry><title type="html">Weekly brief, December 13, 2026</title><link href="https://yumima.github.io/finterm/brief/2026-12-07/" rel="alternate" type="text/html" title="Weekly brief, December 13, 2026" /><published>2026-12-07T00:00:00+00:00</published><updated>2026-12-07T00:00:00+00:00</updated><id>https://yumima.github.io/finterm/brief/insider-buying</id><content type="html" xml:base="https://yumima.github.io/finterm/brief/2026-12-07/"><![CDATA[<!-- issue 2026-W50 stamp 20261213T160255Z -->
+<p><em>General, impersonal information compiled mechanically from public data. The market stance and the screens are the output of fixed rules, the same for every reader: not advice fitted to anyone’s circumstances, not a recommendation of any security, not an offer. finterm and its authors are not registered investment advisers or broker-dealers, receive no compensation from any company listed, and may hold securities named here. Backtests are hypothetical; past results do not predict future returns. Data may contain errors: verify against the filings. Sources: SEC EDGAR (Forms 4, 13F, S-1, F-1, 424B and 8-K); Federal Reserve, BEA, BLS, DOL and EIA via FRED, Federal Reserve Bank of St. Louis; release dates via the ForexFactory calendar; IPO dates, prices, ranges and sizes from the Nasdaq IPO calendar, and IPO returns computed from Yahoo Finance closes; the market stance, screens and breadth computed by finterm from S&amp;P 500, VIX, TradingView and Yahoo Finance data, none of which is reproduced.</em></p>]]></content><author><name></name></author><summary type="html"><![CDATA[The market at a glance, markets, economy and the week ahead, earnings ahead, IPOs priced, IPOs ahead, lock-ups, insider buying, fund moves, screen leaders — the week to December 20, 2026, on one page.]]></summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="https://yumima.github.io/finterm/assets/brief/2026-12-14.png" /><media:content medium="image" url="https://yumima.github.io/finterm/assets/brief/2026-12-14.png" xmlns:media="http://search.yahoo.com/mrss/" /></entry><entry><title type="html">Weekly brief, December 13, 2026</title><link href="https://yumima.github.io/finterm/brief/2026-12-07/" rel="alternate" type="text/html" title="Weekly brief, December 13, 2026" /><published>2026-12-07T00:00:00+00:00</published><updated>2026-12-07T00:00:00+00:00</updated><id>https://yumima.github.io/finterm/brief/insider-buying</id><content type="html" xml:base="https://yumima.github.io/finterm/brief/2026-12-07/"><![CDATA[<!-- issue 2026-W50 stamp 20261213T160255Z -->
 
 <h2 id="at-a-glance">At a glance</h2>
 
