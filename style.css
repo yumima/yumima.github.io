@@ -54,6 +54,7 @@ header.top nav.links{grid-column:3;justify-self:end;justify-content:flex-end}
 .map [data-c]{fill:var(--land);stroke:var(--bg);stroke-width:.6}
 .map circle:not([data-step]){display:none}
 [data-step="1"]{--s:var(--s1)}[data-step="2"]{--s:var(--s2)}[data-step="3"]{--s:var(--s3)}[data-step="4"]{--s:var(--s4)}[data-step="5"]{--s:var(--s5)}
+[data-step="sure"]{--s:var(--s3)}
 .map [data-step]{fill:var(--s)}.map [data-c]:hover{stroke:var(--ink);stroke-width:1.2}
 .map .new{animation:arrived 1.6s ease-out}
 @keyframes arrived{0%,40%{stroke:var(--ink);stroke-width:4}100%{stroke-width:.6}}
