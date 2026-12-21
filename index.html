@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>yumima</title>
 <meta name="description" content="Bust the subscription. Run it free, on your own machine. finterm: financial terminal. hearth: local OpenAI-compatible AI engine, uncensored. velorbit: indoor cycling on real routes.">
-<link rel="stylesheet" href="style.css?v=1037671cbad8"><!-- the stylesheet's hash, put in at the deploy -->
+<link rel="stylesheet" href="style.css?v=29cbc9c1cc04"><!-- the stylesheet's hash, put in at the deploy -->
 </head>
 <body>
 <header class="top">
@@ -20,6 +20,19 @@
     <a href="/hearth/"><b>hearth</b><span>Local AI engine, uncensored: open-weight models on Ollama (by default an uncensored Qwen that doesn't refuse), fitted to local hardware (GPU, VRAM, RAM), with an OpenAI-compatible API for chat, coding, voice, agents and MCP tools. Free to use, no signup.</span></a>
     <a href="/velorbit/"><b>velorbit</b><span>Indoor cycling app: ride your Ride with GPS routes through a 3D world built from real terrain and maps on a smart trainer, rides uploaded to Strava. Free and open source, no subscription.</span></a>
   </div>
+  <section id="downloads" aria-labelledby="downloads-title" hidden>
+    <h2 id="downloads-title">Downloads around the world</h2>
+    <fieldset><legend class="off">Projects shown</legend><label><input type="checkbox" value="finterm" checked> finterm</label><label><input type="checkbox" value="hearth" checked> hearth</label><label><input type="checkbox" value="velorbit" checked> velorbit</label></fieldset>
+    <p class="total" aria-live="polite"></p>
+    <div class="map"><div class="tip" hidden></div></div>
+    <ul class="key" aria-label="Downloads per country, by shade"></ul>
+    <p class="dim"><span class="note"></span> Downloads from these pages and by the install commands; clones and downloads straight from GitHub are not seen. Only the country is kept, never the address. To install without being counted, set <code>DO_NOT_TRACK=1</code> first.</p>
+    <details><summary>As a table</summary>
+      <div class="wide"><table><thead><tr><th scope="col">Country</th><th scope="col">finterm</th><th scope="col">hearth</th><th scope="col">velorbit</th><th scope="col">Shown</th></tr></thead><tbody></tbody></table></div>
+    </details>
+  </section>
 </main>
+<script src="/count.js"></script>
+<script src="/downloads-map.js"></script>
 </body>
 </html>
