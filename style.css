@@ -39,8 +39,9 @@ header.top .brand{grid-column:2;justify-self:center}
 header.top nav.links{grid-column:3;justify-self:end;justify-content:flex-end}
 @media (max-width:760px){header.top{grid-template-columns:auto 1fr}header.top nav.projects{grid-column:1/-1}header.top .brand{grid-column:1;justify-self:start}header.top nav.links{grid-column:2}}
 /* the download map: a bubble on each country, its area the downloads */
-#downloads{--land:#e4ddd5;--s:#b05c27;--on:#fff;--week:#d81e2c}
-@media (prefers-color-scheme:dark){#downloads{--land:#302b26;--s:#e39462;--on:#1a1613;--week:#ff4d4d}}
+/* the bubbles are no project's colour: ink, and green for what is new */
+#downloads{--land:#e4ddd5;--s:#2b2825;--on:#fff;--week:#0b8a4b}
+@media (prefers-color-scheme:dark){#downloads{--land:#302b26;--s:#d9d3cb;--on:#1a1613;--week:#0f8f4f}}
 #downloads .bar{display:flex;flex-wrap:wrap;align-items:center;gap:2px 24px;margin:18px 0 6px}#downloads h2{margin:0}
 #downloads fieldset{display:flex;gap:4px 18px;margin:0;padding:0;border:0}
 #downloads label{display:flex;align-items:center;gap:7px;padding:6px 0;cursor:pointer}

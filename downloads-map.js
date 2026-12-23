@@ -7,7 +7,7 @@
 // a project has the larger of the two figures, never their sum. Those of no known country
 // (all before the counter began, and what GitHub has beyond it) are drawn one by one from
 // the project's GUESS; the counted ones are added where they came from. Where some are new
-// since yesterday began (UTC) the country's bubble has a red rim (for the guessed ones only
+// since yesterday began (UTC) the country's bubble has a green rim (for the guessed ones only
 // where they are 3 or more and a 25th of all the new ones shown), gone when they are older:
 // the counter's, where they came from, and what GitHub has beyond them in that time
 // (downloads.json: `recent`, `clones_recent`), which are the last ones drawn from the GUESS.
@@ -143,7 +143,7 @@
       g.dataset.c = c;
       g.setAttribute("transform", "translate(" + places[c] + ")");
       circle.setAttribute("r", r);
-      // A red rim: new ones the counter heard from here, or enough of the guessed ones to tell of
+      // A green rim: new ones the counter heard from here, or enough of the guessed ones to tell of
       if (heard[c] || week[c] >= Math.max(FEW, SHARE * fresh)) { circle.setAttribute("class", "week"); marked[c] = true; }
       if (r > 4 * number(n[c]).length) g.appendChild(make("text")).textContent = number(n[c]);
       if (before && n[c] > (before[c] || 0) && before.of === projects.join()) g.setAttribute("class", "new");
@@ -155,7 +155,7 @@
     word.textContent = of.length > 1 ? " downloads and clones" : of[0] === "clones" ? (all === 1 ? " clone" : " clones") : all === 1 ? " download" : " downloads";
     if (projects.length) total.replaceChildren(number(all), word, where ? (guessed ? " from ~" : " from ") + number(where) + (where === 1 ? " country" : " countries") : "");
     else total.textContent = "None ticked";
-    note.replaceChildren.apply(note, (fresh ? (Object.keys(marked).length ? [document.createElement("i")] : []).concat(number(fresh) + " new since yesterday" + (Object.keys(marked).length ? ": a red rim where the most are" : "")) : [])
+    note.replaceChildren.apply(note, (fresh ? (Object.keys(marked).length ? [document.createElement("i")] : []).concat(number(fresh) + " new since yesterday" + (Object.keys(marked).length ? ": a green rim where the most are" : "")) : [])
       .concat(failed ? [(fresh ? ". " : "") + "The counter of countries does not answer right now."] : []));
     rows.replaceChildren.apply(rows, codes.map(function (c) {
       var tr = document.createElement("tr");
@@ -324,7 +324,7 @@
     tip.replaceChildren(head);
     if (fresh) {
       var added = document.createElement("span");
-      if (marked[c]) added.className = "week"; // red as its rim
+      if (marked[c]) added.className = "week"; // green as its rim
       added.textContent = "+" + number(fresh) + " since yesterday";
       tip.append(added);
     }
