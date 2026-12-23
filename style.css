@@ -39,22 +39,24 @@ header.top .brand{grid-column:2;justify-self:center}
 header.top nav.links{grid-column:3;justify-self:end;justify-content:flex-end}
 @media (max-width:760px){header.top{grid-template-columns:auto 1fr}header.top nav.projects{grid-column:1/-1}header.top .brand{grid-column:1;justify-self:start}header.top nav.links{grid-column:2}}
 /* the download map: a bubble on each country, its area the downloads */
-#downloads{--land:#e4ddd5;--s:#b05c27;--on:#fff}
-@media (prefers-color-scheme:dark){#downloads{--land:#302b26;--s:#e39462;--on:#1a1613}}
+#downloads{--land:#e4ddd5;--s:#b05c27;--on:#fff;--week:#d81e2c}
+@media (prefers-color-scheme:dark){#downloads{--land:#302b26;--s:#e39462;--on:#1a1613;--week:#ff4d4d}}
 #downloads .bar{display:flex;flex-wrap:wrap;align-items:center;gap:2px 24px;margin:18px 0 6px}#downloads h2{margin:0}
 #downloads fieldset{display:flex;gap:4px 18px;margin:0;padding:0;border:0}
 #downloads label{display:flex;align-items:center;gap:7px;padding:6px 0;cursor:pointer}
-#downloads input{width:17px;height:17px;margin:0;accent-color:var(--p)}#downloads label{color:var(--p);font-weight:600}
+#downloads input{width:17px;height:17px;margin:0;accent-color:var(--p)}#downloads label{color:var(--p,var(--ink));font-weight:600}#downloads .kinds input{accent-color:var(--ink)}
 #downloads .finterm{--p:#c47a00}#downloads .hearth{--p:#c4281c}#downloads .velorbit{--p:#0a7fd0}
 @media (prefers-color-scheme:dark){#downloads .finterm{--p:#f0a020}#downloads .hearth{--p:#f2555a}#downloads .velorbit{--p:#2eb0ff}}
 #downloads .off{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 #downloads .total{margin:0 0 0 auto;font-weight:600}
-@media (max-width:760px){#downloads .bar{gap:2px 10px}#downloads h2{font-size:16px}#downloads .total{order:1;font-size:14px}#downloads fieldset{order:2;flex-basis:100%}#downloads .bar span{display:none}}
+@media (max-width:760px){#downloads .bar{gap:2px 10px}#downloads h2{font-size:16px}#downloads .total{order:1;font-size:14px}#downloads fieldset{order:2}#downloads .bar span{display:none}}
 .map{position:relative}.map svg{display:block;width:100%;height:auto;max-height:max(230px,100vh - 445px)} /* the page on one screen */
 .map path[data-c]{fill:var(--land);stroke:var(--bg);stroke-width:.6}
 .map svg>circle{display:none} /* where the smallest countries are */
 .map path[data-c]:hover{stroke:var(--ink);stroke-width:1.2}
 .map g circle{fill:var(--s);fill-opacity:.85;stroke:var(--bg);stroke-width:1}.map g:hover>circle{stroke:var(--ink)}
+.map g circle.week{fill:var(--week);fill-opacity:.95}.tip span.week{color:var(--week)}
+#downloads .note i{display:inline-block;width:9px;height:9px;margin-right:6px;border-radius:50%;background:var(--week)}
 .map text{fill:var(--on);font-size:12px;font-weight:600;text-anchor:middle;dominant-baseline:central;pointer-events:none}
 @media (max-width:760px){.map text{display:none}}
 .map .new circle{animation:arrived 1.6s ease-out}

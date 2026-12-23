@@ -1,21 +1,31 @@
-// The download map of the landing page: a bubble on each country, its area the
-// downloads of the ticked projects, asked for again every few seconds while the page is in view.
+// The map of the landing page: a bubble on each country, its area the downloads and
+// clones (those ticked) of the ticked projects, asked for again every few seconds while the page is in view.
 // The counter knows the country, but hears only of installs and clicks that tell it.
 // GitHub counts every download, without a country. The two count the same downloads, so
 // a project has the larger of the two figures, never their sum. Those of no known country
-// (all before the counter began, and what GitHub has beyond it) are spread over the
-// countries by GUESS; the counted ones are added where they came from.
+// (all before the counter began, and what GitHub has beyond it) are drawn one by one from
+// the project's GUESS; the counted ones are added where they came from, and those of the
+// last 7 days are a red bubble on the rim of the country's, gone when they are older.
+// Clones are GitHub's too (its traffic figures, as of the deploy, in downloads.json), and have
+// no country either: drawn from the same GUESS, but for those the counter was told of (/hit?k=clone).
 (function () {
   var base = window.downloadCounter, box = document.getElementById("downloads");
   if (!base || !box) return;
   var PROJECTS = ["finterm", "hearth", "velorbit"], EVERY = 10000, LARGEST = 30, SMALLEST = 3.5; // radii, in the map's units
   var holder = box.querySelector(".map"), tip = box.querySelector(".tip"), total = box.querySelector(".total"), rows = box.querySelector("tbody"), note = box.querySelector(".note");
-  var ticks = [].slice.call(box.querySelectorAll("input[type=checkbox]"));
+  var ticks = [].slice.call(box.querySelectorAll(".projects input")), kinds = [].slice.call(box.querySelectorAll(".kinds input"));
   var GITHUB_EVERY = 300000, KEY = "downloads-github"; // GitHub answers an address 60 times an hour
-  // Per cent, a rough guess and no measurement: where open-source desktop and AI tools are usually downloaded.
-  var GUESS = { US: 40, CN: 12, DE: 7, IN: 6, GB: 5, CA: 4, FR: 4, JP: 3, BR: 3, KR: 2, NL: 2, RU: 2, AU: 2, SG: 2,
-    ES: 1, IT: 1, PL: 1, TW: 1, SE: 1, HK: 1 };
-  var answer = null, estimated = {}, github = {}, askedGitHub = 0, failed = false;
+  // Weights, a guess and no measurement, of where each project is downloaded: finterm in the
+  // US and Asia, hearth in the US and China, velorbit in the US and Europe.
+  var GUESS = {
+    finterm: { US: 34, JP: 8, IN: 8, SG: 7, HK: 6, KR: 6, CN: 5, TW: 5, GB: 4, AU: 3, CA: 3, DE: 3, ID: 2, VN: 2,
+      AE: 1, BR: 1, FR: 1, MY: 1, NL: 1, PH: 1, TH: 1 },
+    hearth: { US: 42, CN: 30, DE: 4, CA: 3, GB: 3, IN: 3, JP: 3, FR: 2, HK: 2, KR: 2, SG: 2, AU: 1, BR: 1, NL: 1,
+      RU: 1, TW: 1 },
+    velorbit: { US: 34, DE: 10, GB: 10, FR: 7, NL: 6, ES: 5, IT: 5, BE: 4, CA: 4, AU: 3, CH: 3, DK: 3, AT: 2, NO: 2,
+      SE: 2, CZ: 1, IE: 1, JP: 1, NZ: 1, PL: 1, PT: 1 }
+  };
+  var answer = null, estimated = {}, github = {}, cloned = {}, known = false, askedGitHub = 0, failed = false, drawn = {};
   var data = null, before = null, timer = 0, names, at = null, places = {}, bubbles;
   try { names = new Intl.DisplayNames(["en"], { type: "region" }); } catch (e) {}
 
@@ -25,11 +35,17 @@
     try { return (names && names.of(code)) || code; } catch (e) { return code; }
   }
   function number(n) { return n.toLocaleString("en"); }
-  function on() { return ticks.filter(function (t) { return t.checked; }).map(function (t) { return t.value; }); }
-  function sums(projects) {
+  function ticked(of) { return of.filter(function (t) { return t.checked; }).map(function (t) { return t.value; }); }
+  // What is shown: "finterm" its downloads, "finterm clones" its clones.
+  function ids(p, of) { return of.map(function (k) { return k === "clones" ? p + " clones" : p; }); }
+  function on() {
+    var of = ticked(kinds);
+    return ticked(ticks).reduce(function (all, p) { return all.concat(ids(p, of)); }, []);
+  }
+  function sums(projects, of) {
     var out = {};
     if (data) projects.forEach(function (p) {
-      var by = data.counts[p] || {};
+      var by = (of || data.counts)[p] || {};
       Object.keys(by).forEach(function (c) { out[c] = (out[c] || 0) + by[c]; });
     });
     return out;
@@ -51,58 +67,88 @@
   }
 
   function sum(by) { return Object.keys(by).reduce(function (s, c) { return s + by[c]; }, 0); }
-  // n in whole downloads by the weights of the countries: the rest of the rounding to the largest remainders.
-  function spread(n, weights) {
-    var all = sum(weights), out = {}, left = n;
-    var codes = Object.keys(weights).sort(function (a, b) {
-      return n * weights[b] / all % 1 - n * weights[a] / all % 1 || weights[b] - weights[a] || (a < b ? -1 : 1);
-    });
-    codes.forEach(function (c) { left -= out[c] = Math.floor(n * weights[c] / all); });
-    codes.slice(0, left).forEach(function (c) { out[c]++; });
-    return out;
+  // The countries of the first n of no known country, of a project's downloads or clones (id):
+  // each drawn by the project's weights, in an order of chance that is the id's own and the
+  // same for every reader. So one more download adds one, and moves none of those before it.
+  function spread(id, p, n) {
+    var d = drawn[id];
+    if (!d || d.n > n) {
+      var seed = 2166136261;
+      for (var i = 0; i < id.length; i++) seed = Math.imul(seed ^ id.charCodeAt(i), 16777619);
+      d = drawn[id] = { n: 0, seed: seed, by: {}, codes: Object.keys(GUESS[p]), all: sum(GUESS[p]) };
+    }
+    for (; d.n < n; d.n++) {
+      var t = d.seed = d.seed + 0x6D2B79F5 | 0; // mulberry32
+      t = Math.imul(t ^ t >>> 15, t | 1);
+      t ^= t + Math.imul(t ^ t >>> 7, t | 61);
+      var roll = ((t ^ t >>> 14) >>> 0) / 4294967296 * d.all, k = 0;
+      while (k < d.codes.length - 1 && (roll -= GUESS[p][d.codes[k]]) >= 0) k++;
+      d.by[d.codes[k]] = (d.by[d.codes[k]] || 0) + 1;
+    }
+    return d.by;
   }
   function merge() {
-    if (!answer && !failed) return; // the counter is still asked
-    var seen = (answer && answer.counted) || {};
-    data = { counts: {} };
+    if (!answer && !failed || !known) return; // the counter, or downloads.json, is still asked
+    var seen = (answer && answer.counted) || {}, clones = (answer && answer.clones) || {};
+    data = { counts: {}, week: {} };
     estimated = {};
-    PROJECTS.forEach(function (p) {
-      var by = Object.assign({}, seen[p]), total = Math.max(github[p] || 0, answer ? sum(answer.counts[p] || {}) : 0);
-      estimated[p] = Math.max(0, total - sum(by));
-      var more = spread(estimated[p], GUESS);
+    function place(id, p, known, total, week) {
+      var by = Object.assign({}, known);
+      estimated[id] = Math.max(0, total - sum(by));
+      var more = spread(id, p, estimated[id]);
       Object.keys(more).forEach(function (c) { if (more[c]) by[c] = (by[c] || 0) + more[c]; });
-      data.counts[p] = by;
+      data.counts[id] = by;
+      data.week[id] = week || {};
+    }
+    PROJECTS.forEach(function (p) {
+      place(p, p, seen[p], Math.max(github[p] || 0, answer ? sum(answer.counts[p] || {}) : 0), ((answer && answer.week) || {})[p]);
+      var told = (clones.counted || {})[p] || {};
+      place(p + " clones", p, told, Math.max(cloned[p] || 0, sum(told)), (clones.week || {})[p]);
     });
     draw();
   }
 
   function draw() {
     if (!data) return;
-    var projects = on(), n = sums(projects), codes = Object.keys(n).sort(function (a, b) { return n[b] - n[a] || (name(a) < name(b) ? -1 : 1); });
+    var projects = on(), n = sums(projects), week = sums(projects, data.week), codes = Object.keys(n).sort(function (a, b) { return n[b] - n[a] || (name(a) < name(b) ? -1 : 1); });
     var all = codes.reduce(function (s, c) { return s + n[c]; }, 0);
     var guessed = projects.reduce(function (s, p) { return s + estimated[p]; }, 0);
+    var fresh = sum(week);
     var most = codes.reduce(function (m, c) { return places[c] ? Math.max(m, n[c]) : m; }, 0);
+    var discs = []; // those of the last 7 days, drawn after all the bubbles: none is under a neighbour's
     bubbles.replaceChildren.apply(bubbles, codes.filter(function (c) { return places[c] && n[c]; }).map(function (c) { // the largest first: under the others
       var g = make("g"), circle = g.appendChild(make("circle")), r = Math.max(SMALLEST, LARGEST * Math.sqrt(n[c] / most));
       g.dataset.c = c;
       g.setAttribute("transform", "translate(" + places[c] + ")");
       circle.setAttribute("r", r);
+      if (week[c] >= n[c]) circle.setAttribute("class", "week"); // all of the last 7 days
+      else if (week[c]) { // those of the last 7 days: a red one of their own, on the rim
+        var mark = make("g"), disc = mark.appendChild(make("circle")), to = r * Math.SQRT1_2;
+        mark.dataset.c = c;
+        mark.setAttribute("transform", "translate(" + places[c] + ")");
+        disc.setAttribute("class", "week");
+        disc.setAttribute("cx", to);
+        disc.setAttribute("cy", -to);
+        disc.setAttribute("r", Math.max(SMALLEST, LARGEST * Math.sqrt(week[c] / most)));
+        discs.push(mark);
+      }
       if (r > 4 * number(n[c]).length) g.appendChild(make("text")).textContent = number(n[c]);
       if (before && n[c] > (before[c] || 0) && before.of === projects.join()) g.setAttribute("class", "new");
       return g;
-    }));
+    }).concat(discs));
     before = Object.assign({}, n, { of: projects.join() });
     var where = codes.filter(function (c) { return c !== "XX" && c !== "T1"; }).length;
-    var word = document.createElement("span"); // left out where there is no room for it
-    word.textContent = all === 1 ? " download" : " downloads";
+    var word = document.createElement("span"), of = ticked(kinds); // left out where there is no room for it
+    word.textContent = of.length > 1 ? " downloads and clones" : of[0] === "clones" ? (all === 1 ? " clone" : " clones") : all === 1 ? " download" : " downloads";
     if (projects.length) total.replaceChildren(number(all), word, where ? (guessed ? " from ~" : " from ") + number(where) + (where === 1 ? " country" : " countries") : "");
     else total.textContent = "None ticked";
-    note.textContent = [failed && "The counter of countries does not answer right now.",
-      guessed && "The countries of " + number(guessed) + " are a rough estimate, as GitHub gives none" + (all > guessed ? "; the other " + number(all - guessed) + " were counted by country." : ".")].filter(Boolean).join(" ");
+    note.replaceChildren.apply(note, (fresh ? [document.createElement("i"), number(fresh) + " new in the last 7 days"] : [])
+      .concat(failed ? [(fresh ? ". " : "") + "The counter of countries does not answer right now."] : []));
     rows.replaceChildren.apply(rows, codes.map(function (c) {
       var tr = document.createElement("tr");
       [name(c)].concat(PROJECTS.map(function (p) {
-        return projects.indexOf(p) < 0 ? "–" : number((data.counts[p] || {})[c] || 0);
+        var its = ids(p, of).filter(function (id) { return projects.indexOf(id) >= 0; });
+        return its.length ? number(sums(its)[c] || 0) : "–";
       }), number(n[c])).forEach(function (text, i) {
         var cell = document.createElement(i ? "td" : "th");
         if (!i) cell.scope = "row";
@@ -117,11 +163,18 @@
   function show(shape, x, y) {
     var c = shape.dataset.c, projects = on(), n = sums(projects)[c] || 0, head = document.createElement("b");
     at = { shape: shape, x: x, y: y };
+    var fresh = sums(projects, data.week)[c] || 0;
     head.textContent = name(c) + ": " + number(n);
     tip.replaceChildren(head);
+    if (fresh) {
+      var added = document.createElement("span");
+      added.className = "week";
+      added.textContent = "+" + number(fresh) + " in the last 7 days";
+      tip.append(added);
+    }
     if (n && projects.length > 1) projects.forEach(function (p) {
       var line = document.createElement("span");
-      line.textContent = p + " " + number((data.counts[p] || {})[c] || 0);
+      line.textContent = p + (kinds.every(function (k) { return k.checked; }) && p.indexOf(" ") < 0 ? " downloads " : " ") + number((data.counts[p] || {})[c] || 0);
       tip.append(line);
     });
     tip.hidden = false;
@@ -139,7 +192,7 @@
     if (shape) show(shape, e.clientX, e.clientY);
   });
   holder.addEventListener("pointerleave", function (e) { if (e.pointerType !== "touch") hide(); });
-  ticks.forEach(function (t) { t.addEventListener("change", draw); });
+  ticks.concat(kinds).forEach(function (t) { t.addEventListener("change", draw); });
 
   // Figures only rise: GitHub can answer with an older one than it gave before.
   function raise(n) {
@@ -158,8 +211,9 @@
     askedGitHub = Date.now();
     fetch("downloads.json", { cache: "no-cache" }).then(function (r) { if (!r.ok) throw r.status; return r.json(); }).then(function (built) {
       var last = null, n = {};
-      PROJECTS.forEach(function (p) { n[p] = built[p].total; });
+      PROJECTS.forEach(function (p) { n[p] = built[p].total; cloned[p] = built[p].clones || 0; });
       raise(n);
+      ready();
       try { last = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
       if (last && Date.now() - last.at < 864e5) raise(last.n);
       merge();
@@ -179,9 +233,10 @@
         if (all.every(Boolean)) try { localStorage.setItem(KEY, JSON.stringify({ at: Date.now(), n: github })); } catch (e) {}
         merge();
       });
-    }).catch(function () {});
+    }).catch(function () { ready(); merge(); });
   }
 
+  function ready() { known = true; } // downloads.json has answered, or will not
   function ask() {
     clearTimeout(timer);
     if (document.hidden) return; // asked again when it is looked at
