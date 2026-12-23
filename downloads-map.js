@@ -4,8 +4,10 @@
 // GitHub counts every download, without a country. The two count the same downloads, so
 // a project has the larger of the two figures, never their sum. Those of no known country
 // (all before the counter began, and what GitHub has beyond it) are drawn one by one from
-// the project's GUESS; the counted ones are added where they came from, and those of the
-// last 7 days are a red bubble on the rim of the country's, gone when they are older.
+// the project's GUESS; the counted ones are added where they came from. Those of the
+// last 7 days are a red bubble on the rim of the country's, gone when they are older:
+// the counter's, where they came from, and what GitHub has beyond them in that time
+// (downloads.json: `week`, `clones_week`), which are the last ones drawn from the GUESS.
 // Clones are GitHub's too (its traffic figures, as of the deploy, in downloads.json), and have
 // no country either: drawn from the same GUESS, but for those the counter was told of (/hit?k=clone).
 (function () {
@@ -27,8 +29,8 @@
     nyx: { US: 42, CN: 30, DE: 4, CA: 3, GB: 3, IN: 3, JP: 3, FR: 2, HK: 2, KR: 2, SG: 2, AU: 1, BR: 1, NL: 1,
       RU: 1, TW: 1 }
   };
-  var answer = null, estimated = {}, github = {}, cloned = {}, known = false, askedGitHub = 0, failed = false, drawn = {};
-  var data = null, before = null, timer = 0, names, at = null, places = {}, bubbles;
+  var answer = null, estimated = {}, github = {}, cloned = {}, built = {}, known = false, askedGitHub = 0, failed = false, drawn = {};
+  var data = null, before = null, timer = 0, names, at = null, places = {}, bubbles, lands = [];
   try { names = new Intl.DisplayNames(["en"], { type: "region" }); } catch (e) {}
 
   function name(code) {
@@ -77,7 +79,7 @@
     if (!d || d.n > n) {
       var seed = 2166136261;
       for (var i = 0; i < id.length; i++) seed = Math.imul(seed ^ id.charCodeAt(i), 16777619);
-      d = drawn[id] = { n: 0, seed: seed, by: {}, codes: Object.keys(GUESS[p]), all: sum(GUESS[p]) };
+      d = drawn[id] = { n: 0, seed: seed, by: {}, order: [], codes: Object.keys(GUESS[p]), all: sum(GUESS[p]) };
     }
     for (; d.n < n; d.n++) {
       var t = d.seed = d.seed + 0x6D2B79F5 | 0; // mulberry32
@@ -86,26 +88,38 @@
       var roll = ((t ^ t >>> 14) >>> 0) / 4294967296 * d.all, k = 0;
       while (k < d.codes.length - 1 && (roll -= GUESS[p][d.codes[k]]) >= 0) k++;
       d.by[d.codes[k]] = (d.by[d.codes[k]] || 0) + 1;
+      d.order.push(d.codes[k]);
     }
     return d.by;
+  }
+  // The countries of the last m of those n: the newest ones.
+  function latest(id, n, m) {
+    var by = {};
+    drawn[id].order.slice(n - m, n).forEach(function (c) { by[c] = (by[c] || 0) + 1; });
+    return by;
   }
   function merge() {
     if (!answer && !failed || !known) return; // the counter, or downloads.json, is still asked
     var seen = (answer && answer.counted) || {}, clones = (answer && answer.clones) || {};
     data = { counts: {}, week: {} };
     estimated = {};
-    function place(id, p, known, total, week) {
+    function place(id, p, known, total, week, githubWeek) {
       var by = Object.assign({}, known);
       estimated[id] = Math.max(0, total - sum(by));
       var more = spread(id, p, estimated[id]);
       Object.keys(more).forEach(function (c) { if (more[c]) by[c] = (by[c] || 0) + more[c]; });
       data.counts[id] = by;
-      data.week[id] = week || {};
+      // GitHub's new ones of the week that the counter did not hear of: no country, the last drawn
+      var fresh = Object.assign({}, week), last = latest(id, estimated[id], Math.min(estimated[id], Math.max(0, githubWeek - sum(fresh))));
+      Object.keys(last).forEach(function (c) { fresh[c] = (fresh[c] || 0) + last[c]; });
+      data.week[id] = fresh;
     }
     PROJECTS.forEach(function (p) {
-      place(p, p, seen[p], Math.max(github[p] || 0, answer ? sum(answer.counts[p] || {}) : 0), ((answer && answer.week) || {})[p]);
+      var its = built[p] || {}; // as of the deploy; what GitHub has counted since is new too
+      place(p, p, seen[p], Math.max(github[p] || 0, answer ? sum(answer.counts[p] || {}) : 0), ((answer && answer.week) || {})[p],
+        (its.week || 0) + Math.max(0, (github[p] || 0) - (its.total || 0)));
       var told = (clones.counted || {})[p] || {};
-      place(p + " clones", p, told, Math.max(cloned[p] || 0, sum(told)), (clones.week || {})[p]);
+      place(p + " clones", p, told, Math.max(cloned[p] || 0, sum(told)), (clones.week || {})[p], its.clones_week || 0);
     });
     draw();
   }
@@ -138,6 +152,7 @@
       if (before && n[c] > (before[c] || 0) && before.of === projects.join()) g.setAttribute("class", "new");
       return g;
     }).concat(discs));
+    lands.forEach(function (shape) { shape.classList.toggle("week", week[shape.dataset.c] > 0); }); // the country itself, in red too
     before = Object.assign({}, n, { of: projects.join() });
     var where = codes.filter(function (c) { return c !== "XX" && c !== "T1"; }).length;
     var word = document.createElement("span"), of = ticked(kinds); // left out where there is no room for it
@@ -211,8 +226,9 @@
   function askGitHub() {
     if (Date.now() - askedGitHub < GITHUB_EVERY) return;
     askedGitHub = Date.now();
-    fetch("downloads.json", { cache: "no-cache" }).then(function (r) { if (!r.ok) throw r.status; return r.json(); }).then(function (built) {
+    fetch("downloads.json", { cache: "no-cache" }).then(function (r) { if (!r.ok) throw r.status; return r.json(); }).then(function (file) {
       var last = null, n = {};
+      built = file;
       PROJECTS.forEach(function (p) { n[p] = built[p].total; cloned[p] = built[p].clones || 0; });
       raise(n);
       ready();
@@ -252,6 +268,7 @@
   fetch("world.svg").then(function (r) { if (!r.ok) throw r.status; return r.text(); }).then(function (svg) {
     holder.insertAdjacentHTML("afterbegin", svg); // this site's own file
     holder.querySelectorAll("[data-c]").forEach(function (shape) { places[shape.dataset.c] = middle(shape); });
+    lands = [].slice.call(holder.querySelectorAll("path[data-c]"));
     bubbles = holder.querySelector("svg").appendChild(make("g"));
     box.hidden = false;
     document.addEventListener("visibilitychange", ask);
