@@ -4,8 +4,8 @@
 // GitHub counts every download, without a country. The two count the same downloads, so
 // a project has the larger of the two figures, never their sum. Those of no known country
 // (all before the counter began, and what GitHub has beyond it) are drawn one by one from
-// the project's GUESS; the counted ones are added where they came from. Those of the
-// last 7 days are a red bubble on the rim of the country's, gone when they are older:
+// the project's GUESS; the counted ones are added where they came from. Where some are of
+// the last 7 days the country's bubble has a red rim, gone when they are older:
 // the counter's, where they came from, and what GitHub has beyond them in that time
 // (downloads.json: `week`, `clones_week`), which are the last ones drawn from the GUESS.
 // Clones are GitHub's too (its traffic figures, as of the deploy, in downloads.json), and have
@@ -30,7 +30,7 @@
       RU: 1, TW: 1 }
   };
   var answer = null, estimated = {}, github = {}, cloned = {}, built = {}, known = false, askedGitHub = 0, failed = false, drawn = {};
-  var data = null, before = null, timer = 0, names, at = null, places = {}, bubbles, lands = [];
+  var data = null, before = null, timer = 0, names, at = null, places = {}, bubbles;
   try { names = new Intl.DisplayNames(["en"], { type: "region" }); } catch (e) {}
 
   function name(code) {
@@ -131,28 +131,16 @@
     var guessed = projects.reduce(function (s, p) { return s + estimated[p]; }, 0);
     var fresh = sum(week);
     var most = codes.reduce(function (m, c) { return places[c] ? Math.max(m, n[c]) : m; }, 0);
-    var discs = []; // those of the last 7 days, drawn after all the bubbles: none is under a neighbour's
     bubbles.replaceChildren.apply(bubbles, codes.filter(function (c) { return places[c] && n[c]; }).map(function (c) { // the largest first: under the others
       var g = make("g"), circle = g.appendChild(make("circle")), r = Math.max(SMALLEST, LARGEST * Math.sqrt(n[c] / most));
       g.dataset.c = c;
       g.setAttribute("transform", "translate(" + places[c] + ")");
       circle.setAttribute("r", r);
-      if (week[c] >= n[c]) circle.setAttribute("class", "week"); // all of the last 7 days
-      else if (week[c]) { // those of the last 7 days: a red one of their own, on the rim
-        var mark = make("g"), disc = mark.appendChild(make("circle")), to = r * Math.SQRT1_2;
-        mark.dataset.c = c;
-        mark.setAttribute("transform", "translate(" + places[c] + ")");
-        disc.setAttribute("class", "week");
-        disc.setAttribute("cx", to);
-        disc.setAttribute("cy", -to);
-        disc.setAttribute("r", Math.max(SMALLEST, LARGEST * Math.sqrt(week[c] / most)));
-        discs.push(mark);
-      }
+      if (week[c]) circle.setAttribute("class", "week"); // some of the last 7 days: a red rim
       if (r > 4 * number(n[c]).length) g.appendChild(make("text")).textContent = number(n[c]);
       if (before && n[c] > (before[c] || 0) && before.of === projects.join()) g.setAttribute("class", "new");
       return g;
-    }).concat(discs));
-    lands.forEach(function (shape) { shape.classList.toggle("week", week[shape.dataset.c] > 0); }); // the country itself, in red too
+    }));
     before = Object.assign({}, n, { of: projects.join() });
     var where = codes.filter(function (c) { return c !== "XX" && c !== "T1"; }).length;
     var word = document.createElement("span"), of = ticked(kinds); // left out where there is no room for it
@@ -268,7 +256,6 @@
   fetch("world.svg").then(function (r) { if (!r.ok) throw r.status; return r.text(); }).then(function (svg) {
     holder.insertAdjacentHTML("afterbegin", svg); // this site's own file
     holder.querySelectorAll("[data-c]").forEach(function (shape) { places[shape.dataset.c] = middle(shape); });
-    lands = [].slice.call(holder.querySelectorAll("path[data-c]"));
     bubbles = holder.querySelector("svg").appendChild(make("g"));
     box.hidden = false;
     document.addEventListener("visibilitychange", ask);
