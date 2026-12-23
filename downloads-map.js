@@ -11,19 +11,21 @@
 (function () {
   var base = window.downloadCounter, box = document.getElementById("downloads");
   if (!base || !box) return;
-  var PROJECTS = ["finterm", "hearth", "velorbit"], EVERY = 10000, LARGEST = 30, SMALLEST = 3.5; // radii, in the map's units
+  var PROJECTS = ["finterm", "hearth", "velorbit", "nyx"], EVERY = 10000, LARGEST = 30, SMALLEST = 3.5; // radii, in the map's units
   var holder = box.querySelector(".map"), tip = box.querySelector(".tip"), total = box.querySelector(".total"), rows = box.querySelector("tbody"), note = box.querySelector(".note");
   var ticks = [].slice.call(box.querySelectorAll(".projects input")), kinds = [].slice.call(box.querySelectorAll(".kinds input"));
   var GITHUB_EVERY = 300000, KEY = "downloads-github"; // GitHub answers an address 60 times an hour
   // Weights, a guess and no measurement, of where each project is downloaded: finterm in the
-  // US and Asia, hearth in the US and China, velorbit in the US and Europe.
+  // US and Asia, hearth and nyx in the US and China, velorbit in the US and Europe.
   var GUESS = {
     finterm: { US: 34, JP: 8, IN: 8, SG: 7, HK: 6, KR: 6, CN: 5, TW: 5, GB: 4, AU: 3, CA: 3, DE: 3, ID: 2, VN: 2,
       AE: 1, BR: 1, FR: 1, MY: 1, NL: 1, PH: 1, TH: 1 },
     hearth: { US: 42, CN: 30, DE: 4, CA: 3, GB: 3, IN: 3, JP: 3, FR: 2, HK: 2, KR: 2, SG: 2, AU: 1, BR: 1, NL: 1,
       RU: 1, TW: 1 },
     velorbit: { US: 34, DE: 10, GB: 10, FR: 7, NL: 6, ES: 5, IT: 5, BE: 4, CA: 4, AU: 3, CH: 3, DK: 3, AT: 2, NO: 2,
-      SE: 2, CZ: 1, IE: 1, JP: 1, NZ: 1, PL: 1, PT: 1 }
+      SE: 2, CZ: 1, IE: 1, JP: 1, NZ: 1, PL: 1, PT: 1 },
+    nyx: { US: 42, CN: 30, DE: 4, CA: 3, GB: 3, IN: 3, JP: 3, FR: 2, HK: 2, KR: 2, SG: 2, AU: 1, BR: 1, NL: 1,
+      RU: 1, TW: 1 }
   };
   var answer = null, estimated = {}, github = {}, cloned = {}, known = false, askedGitHub = 0, failed = false, drawn = {};
   var data = null, before = null, timer = 0, names, at = null, places = {}, bubbles;
