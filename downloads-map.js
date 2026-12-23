@@ -7,7 +7,8 @@
 // a project has the larger of the two figures, never their sum. Those of no known country
 // (all before the counter began, and what GitHub has beyond it) are drawn one by one from
 // the project's GUESS; the counted ones are added where they came from. Where some are new
-// since yesterday began (UTC) the country's bubble has a red rim, gone when they are older:
+// since yesterday began (UTC) the country's bubble has a red rim (for the guessed ones only
+// where they are 3 or more and a 25th of all the new ones shown), gone when they are older:
 // the counter's, where they came from, and what GitHub has beyond them in that time
 // (downloads.json: `recent`, `clones_recent`), which are the last ones drawn from the GUESS.
 // Clones are GitHub's too (its traffic figures, as of the deploy, in downloads.json), and have
@@ -16,6 +17,7 @@
   var base = window.downloadCounter, box = document.getElementById("downloads");
   if (!base || !box) return;
   var PROJECTS = ["finterm", "hearth", "velorbit", "nyx"], EVERY = 10000, LARGEST = 30, SMALLEST = 3.5; // radii, in the map's units
+  var FEW = 3, SHARE = 0.04; // new ones placed by the guess mark a country from 3 on, and from a 25th of all the new ones shown
   var holder = box.querySelector(".map"), tip = box.querySelector(".tip"), total = box.querySelector(".total"), rows = box.querySelector("tbody"), note = box.querySelector(".note");
   var growth = box.querySelector(".growth"), chart = box.querySelector(".chart"), chartTip = chart.querySelector(".tip"), guess = box.querySelector(".guess");
   var ticks = [].slice.call(box.querySelectorAll(".projects input")), kinds = [].slice.call(box.querySelectorAll(".kinds input"));
@@ -33,7 +35,7 @@
       RU: 1, TW: 1 }
   };
   var answer = null, estimated = {}, github = {}, cloned = {}, built = {}, known = false, askedGitHub = 0, failed = false, drawn = {};
-  var data = null, before = null, timer = 0, names, at = null, places = {}, bubbles;
+  var data = null, before = null, timer = 0, names, at = null, places = {}, bubbles, marked = {};
   try { names = new Intl.DisplayNames(["en"], { type: "region" }); } catch (e) {}
 
   function name(code) {
@@ -104,7 +106,7 @@
   function merge() {
     if (!answer && !failed || !known) return; // the counter, or downloads.json, is still asked
     var seen = (answer && answer.counted) || {}, clones = (answer && answer.clones) || {};
-    data = { counts: {}, week: {} };
+    data = { counts: {}, week: {}, heard: {} };
     estimated = {};
     function place(id, p, known, total, week, githubWeek) {
       var by = Object.assign({}, known);
@@ -116,6 +118,7 @@
       var fresh = Object.assign({}, week), last = latest(id, estimated[id], Math.min(estimated[id], Math.max(0, githubWeek - sum(fresh))));
       Object.keys(last).forEach(function (c) { fresh[c] = (fresh[c] || 0) + last[c]; });
       data.week[id] = fresh;
+      data.heard[id] = week || {};
     }
     PROJECTS.forEach(function (p) {
       var its = built[p] || {}; // as of the deploy; what GitHub has counted since is new too
@@ -129,17 +132,19 @@
 
   function draw() {
     if (!data) return;
-    var projects = on(), n = sums(projects), week = sums(projects, data.week), codes = Object.keys(n).sort(function (a, b) { return n[b] - n[a] || (name(a) < name(b) ? -1 : 1); });
+    var projects = on(), n = sums(projects), week = sums(projects, data.week), heard = sums(projects, data.heard), codes = Object.keys(n).sort(function (a, b) { return n[b] - n[a] || (name(a) < name(b) ? -1 : 1); });
     var all = codes.reduce(function (s, c) { return s + n[c]; }, 0);
     var guessed = projects.reduce(function (s, p) { return s + estimated[p]; }, 0);
     var fresh = sum(week);
+    marked = {};
     var most = codes.reduce(function (m, c) { return places[c] ? Math.max(m, n[c]) : m; }, 0);
     bubbles.replaceChildren.apply(bubbles, codes.filter(function (c) { return places[c] && n[c]; }).map(function (c) { // the largest first: under the others
       var g = make("g"), circle = g.appendChild(make("circle")), r = Math.max(SMALLEST, LARGEST * Math.sqrt(n[c] / most));
       g.dataset.c = c;
       g.setAttribute("transform", "translate(" + places[c] + ")");
       circle.setAttribute("r", r);
-      if (week[c]) circle.setAttribute("class", "week"); // some since yesterday: a red rim
+      // A red rim: new ones the counter heard from here, or enough of the guessed ones to tell of
+      if (heard[c] || week[c] >= Math.max(FEW, SHARE * fresh)) { circle.setAttribute("class", "week"); marked[c] = true; }
       if (r > 4 * number(n[c]).length) g.appendChild(make("text")).textContent = number(n[c]);
       if (before && n[c] > (before[c] || 0) && before.of === projects.join()) g.setAttribute("class", "new");
       return g;
@@ -150,7 +155,7 @@
     word.textContent = of.length > 1 ? " downloads and clones" : of[0] === "clones" ? (all === 1 ? " clone" : " clones") : all === 1 ? " download" : " downloads";
     if (projects.length) total.replaceChildren(number(all), word, where ? (guessed ? " from ~" : " from ") + number(where) + (where === 1 ? " country" : " countries") : "");
     else total.textContent = "None ticked";
-    note.replaceChildren.apply(note, (fresh ? [document.createElement("i"), number(fresh) + " new since yesterday"] : [])
+    note.replaceChildren.apply(note, (fresh ? (Object.keys(marked).length ? [document.createElement("i")] : []).concat(number(fresh) + " new since yesterday" + (Object.keys(marked).length ? ": a red rim where the most are" : "")) : [])
       .concat(failed ? [(fresh ? ". " : "") + "The counter of countries does not answer right now."] : []));
     rows.replaceChildren.apply(rows, codes.map(function (c) {
       var tr = document.createElement("tr");
@@ -319,7 +324,7 @@
     tip.replaceChildren(head);
     if (fresh) {
       var added = document.createElement("span");
-      added.className = "week";
+      if (marked[c]) added.className = "week"; // red as its rim
       added.textContent = "+" + number(fresh) + " since yesterday";
       tip.append(added);
     }
