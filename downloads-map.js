@@ -3,8 +3,9 @@
 // The map of the landing page: a bubble on each country, its area the downloads and
 // clones (those ticked) of the ticked projects, asked for again every few seconds while the page is in view.
 // The counter knows the country, but hears only of installs and clicks that tell it.
-// GitHub counts every download, without a country. The two count the same downloads, so
-// a project has the larger of the two figures, never their sum. Those of no known country
+// GitHub counts every download, without a country, and its figure is the project's total, the
+// same one the project's own page shows: the counter only says where some of them came from
+// (a click it heard of that GitHub did not count as a download adds nothing). Those of no known country
 // (all before the counter began, and what GitHub has beyond it) are drawn one by one from
 // the project's GUESS; the counted ones are added where they came from. Where some are new
 // since yesterday began (UTC) the country's bubble has a green rim (for the guessed ones only
@@ -75,6 +76,20 @@
     return place;
   }
 
+  // A project's downloads: GitHub's count, as on its own page. The counter's total stands in
+  // only while GitHub's is not known (downloads.json did not answer).
+  function downloads(p) {
+    return typeof github[p] === "number" ? github[p] : answer ? sum(answer.counts[p] || {}) : 0;
+  }
+  // The counted ones by country, no more of them than the total: the largest give way first.
+  function within(by, total) {
+    var out = Object.assign({}, by);
+    for (var over = sum(out) - total; over > 0; over--) {
+      var most = Object.keys(out).sort(function (a, b) { return out[b] - out[a] || (a < b ? -1 : 1); })[0];
+      if (!--out[most]) delete out[most];
+    }
+    return out;
+  }
   function sum(by) { return Object.keys(by).reduce(function (s, c) { return s + by[c]; }, 0); }
   // The countries of the first n of no known country, of a project's downloads or clones (id):
   // each drawn by the project's weights, in an order of chance that is the id's own and the
@@ -109,7 +124,11 @@
     data = { counts: {}, week: {}, heard: {} };
     estimated = {};
     function place(id, p, known, total, week, githubWeek) {
-      var by = Object.assign({}, known);
+      var by = within(known || {}, total);
+      // the new ones heard of: among those counted, and no more than GitHub's total rose by
+      var heard = {};
+      Object.keys(week || {}).forEach(function (c) { if (by[c]) heard[c] = Math.min(week[c], by[c]); });
+      week = within(heard, githubWeek);
       estimated[id] = Math.max(0, total - sum(by));
       var more = spread(id, p, estimated[id]);
       Object.keys(more).forEach(function (c) { if (more[c]) by[c] = (by[c] || 0) + more[c]; });
@@ -122,10 +141,11 @@
     }
     PROJECTS.forEach(function (p) {
       var its = built[p] || {}; // as of the deploy; what GitHub has counted since is new too
-      place(p, p, seen[p], Math.max(github[p] || 0, answer ? sum(answer.counts[p] || {}) : 0), ((answer && answer.recent) || {})[p],
+      place(p, p, seen[p], downloads(p), ((answer && answer.recent) || {})[p],
         (its.recent || 0) + Math.max(0, (github[p] || 0) - (its.total || 0)));
       var told = (clones.counted || {})[p] || {};
-      place(p + " clones", p, told, Math.max(cloned[p] || 0, sum(told)), (clones.recent || {})[p], its.clones_recent || 0);
+      place(p + " clones", p, told, Math.max(cloned[p] || 0, sum(told)), (clones.recent || {})[p],
+        Math.max(its.clones_recent || 0, sum((clones.recent || {})[p] || {}))); // the record is as of the deploy: one told of since is new
     });
     draw();
   }
@@ -189,7 +209,7 @@
       var g = built[p].growth, last = g.clones.length - 1;
       return { p: p, guessed: of.length === 1 && of[0] === "downloads" ? g.guessed : 0, n: g.clones.map(function (c, i) {
         // the last week: what is known now, as on the map
-        var d = i < last ? g.downloads[i] : Math.max(g.downloads[i], github[p] || 0, answer ? sum(answer.counts[p] || {}) : 0);
+        var d = i < last ? g.downloads[i] : Math.max(g.downloads[i], downloads(p));
         if (i === last) c = Math.max(c, cloned[p] || 0, sum(told[p] || {}));
         return (of.indexOf("downloads") >= 0 ? d : 0) + (of.indexOf("clones") >= 0 ? c : 0);
       }) };
@@ -352,7 +372,7 @@
 
   // Figures only rise: GitHub can answer with an older one than it gave before.
   function raise(n) {
-    PROJECTS.forEach(function (p) { if (n && typeof n[p] === "number" && n[p] > (github[p] || 0)) github[p] = n[p]; });
+    PROJECTS.forEach(function (p) { if (n && typeof n[p] === "number" && !(n[p] <= github[p])) github[p] = n[p]; });
   }
   function releases(p, page) {
     return fetch("https://api.github.com/repos/yumima/" + p + "/releases?per_page=100&page=" + page)
@@ -390,7 +410,12 @@
         if (all.every(Boolean)) try { localStorage.setItem(KEY, JSON.stringify({ at: Date.now(), n: github })); } catch (e) {}
         merge();
       });
-    }).catch(function () { ready(); merge(); });
+    }).catch(function () {
+      // No downloads.json: GitHub's figures as last read here, if any, and asked again at the next turn.
+      askedGitHub = 0;
+      try { var last = JSON.parse(localStorage.getItem(KEY)); if (last) raise(last.n); } catch (e) {}
+      ready(); merge();
+    });
   }
 
   function ready() { known = true; } // downloads.json has answered, or will not
