@@ -20,7 +20,7 @@
   var PROJECTS = ["finterm", "hearth", "velorbit", "nyx"], EVERY = 10000, LARGEST = 30, SMALLEST = 3.5; // radii, in the map's units
   var FEW = 3, SHARE = 0.04; // new ones placed by the guess mark a country from 3 on, and from a 25th of all the new ones shown
   var holder = box.querySelector(".map"), tip = box.querySelector(".tip"), total = box.querySelector(".total"), rows = box.querySelector("tbody"), note = box.querySelector(".note");
-  var growth = box.querySelector(".growth"), chart = box.querySelector(".chart"), chartTip = chart.querySelector(".tip"), guess = box.querySelector(".guess");
+  var growth = box.querySelector(".growth"), chart = box.querySelector(".chart"), chartTip = chart.querySelector(".tip");
   var ticks = [].slice.call(box.querySelectorAll(".projects input")), kinds = [].slice.call(box.querySelectorAll(".kinds input"));
   var GITHUB_EVERY = 300000, KEY = "downloads-github"; // GitHub answers an address 60 times an hour
   // Weights, a guess and no measurement, of where each project is downloaded: finterm in the
@@ -289,9 +289,6 @@
     var cross = svg.appendChild(make("g"));
     cross.setAttribute("class", "over");
     chart.replaceChildren(svg, chartTip);
-    var late = lines.some(function (l) { return l.guessed; }) || of.indexOf("downloads") >= 0 && shown.some(function (p) { return built[p].growth.guessed > skip; });
-    guess.textContent = late && lines.length ? "Downloads were not recorded before the week of " + new Date(from + first.guessed * 6048e5).toLocaleDateString("en", { month: "short", day: "numeric", timeZone: "UTC" })
-      + ": until then they are an estimate, a straight line from each project's first day." : "";
     if (hover >= 0) point(Math.min(hover, weeks.length - 1));
   }
   function point(i) {
