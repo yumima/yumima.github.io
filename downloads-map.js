@@ -2,7 +2,7 @@
 // (downloads.json: `growth`, tools/github_downloads.py), the last one this week as of now.
 // The map of the landing page: a bubble on each country, its area the downloads and
 // clones (those ticked) of the ticked projects, asked for again every few seconds while the page is in view.
-// The counter knows the country, but hears only of installs and clicks that tell it.
+// The counter knows the country, but hears only of clicks on the pages.
 // GitHub counts every download, without a country, and its figure is the project's total, the
 // same one the project's own page shows: the counter only says where some of them came from
 // (a click it heard of that GitHub did not count as a download adds nothing). Those of no known country

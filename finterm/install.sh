@@ -105,15 +105,6 @@ main() {
     got="$(sha256sum "${image}" | cut -d' ' -f1)"
     [ "${got}" = "${sum}" ] ||
         die "the download does not match its checksum (expected ${sum}, got ${got}); nothing was installed"
-    # Added by https://yumima.github.io/, which serves this script: one more download on its
-    # map. The country and nothing else is kept. DO_NOT_TRACK=1 or FINTERM_NO_COUNT=1 in the
-    # environment turns that off; automated runs (CI) are not counted. In the background: the
-    # install neither waits for it nor minds when it fails.
-    if [ -z "${CI:-}${FINTERM_NO_COUNT:-}" ] && [ "${DO_NOT_TRACK:-0}" = 0 ] && [ -z "${FINTERM_INSTALL_MANIFEST:-}" ]; then
-        say "(Counted by country only, for the map on yumima.github.io; DO_NOT_TRACK=1 turns that off.)"
-        if command -v curl >/dev/null 2>&1; then curl -fsS -m 10 -X POST "https://yumima-map.yumima.workers.dev/hit?p=finterm"
-        else wget -q -T 10 -t 1 -O /dev/null --post-data= "https://yumima-map.yumima.workers.dev/hit?p=finterm"; fi >/dev/null 2>&1 </dev/null &
-    fi
     chmod +x "${image}" || die "cannot make the download executable"
 
     target="${HOME}/Applications/finterm.AppImage"
