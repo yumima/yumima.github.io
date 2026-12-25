@@ -1,6 +1,6 @@
 // Where downloads are counted by country (counter/ in the site's source). Empty:
 // nothing is counted and the map is not shown.
-window.downloadCounter = "https://yumima-downloads.yumima.workers.dev";
+window.downloadCounter = "https://yumima-map.yumima.workers.dev";
 
 // On a project's page (<script src="/count.js" data-project="finterm">): a click on a
 // package says "one more of finterm", once a page view. The download itself goes to
