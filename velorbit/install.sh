@@ -54,7 +54,7 @@ count() {
     [ -z "${CI:-}${VELORBIT_NO_COUNT:-}${VELORBIT_RELEASES:-}" ] || return 0
     case "${DO_NOT_TRACK:-0}" in 0) ;; *) return 0 ;; esac
     say "(Counted by country only, for the map on yumima.github.io; DO_NOT_TRACK=1 turns that off.)"
-    to="https://yumima-downloads.yumima.workers.dev/hit?p=velorbit"
+    to="https://yumima-map.yumima.workers.dev/hit?p=velorbit"
     if command -v curl >/dev/null 2>&1; then
         curl -fsS -m 10 -X POST "$to"
     else
